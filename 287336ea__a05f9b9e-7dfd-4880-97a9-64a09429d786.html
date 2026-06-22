@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="uz" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical Phonetics & Grammar — Interactive Academic Sandbox</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+        }
+        .dark body {
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #030712 100%);
+        }
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 20px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(71, 85, 105, 0.5);
+        }
+        
+        /* Premium Watermark */
+        .watermark-bg {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250'><text fill='rgba(100, 116, 139, 0.015)' font-size='10' font-family='sans-serif' x='20' y='120' transform='rotate(-30 20 120)'>@yomonboIa | @yovvoyiroq</text></svg>");
+        }
+        .dark .watermark-bg {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='250' height='250' viewBox='0 0 250 250'><text fill='rgba(255, 255, 255, 0.01)' font-size='10' font-family='sans-serif' x='20' y='120' transform='rotate(-30 20 120)'>@yomonboIa | @yovvoyiroq</text></svg>");
+        }
+
+        /* Glassmorphism Styles (Frosted High-Transparency iOS 26 / HyperOS 3 style) */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.04);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Shining Glass Effect Keyframes */
+        @keyframes sweep {
+            0% { left: -150%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+        .shining-glass {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.04);
+        }
+        .dark .shining-glass {
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.3);
+        }
+        .shining-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.75) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            animation: sweep 3.5s infinite ease-in-out;
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-scale-up {
+            animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col watermark-bg transition-colors duration-500 overflow-x-hidden text-slate-800">
+
+    <header class="sticky top-0 z-40 bg-white/40 dark:bg-slate-950/30 backdrop-blur-md border-b border-white/50 dark:border-slate-900/40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/75 dark:bg-slate-900/50 rounded-2xl flex items-center justify-center border border-white/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm">
+                    <i class="fa-solid fa-microphone-lines text-lg text-indigo-500 animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm md:text-base font-black tracking-tight text-slate-800 dark:text-white leading-tight">Practical Phonetics & Grammar</h1>
+                    <p class="text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400">Computational Linguistics Lab • 306 Questions</p>
+                </div>
+            </div>
+
+            <!-- Premium Navigation Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Telegram Channel Link button with Shining Glass Effect -->
+                <a href="https://t.me/yovvoyiroq" target="_blank" class="shining-glass inline-flex items-center gap-1.5 px-3 py-2 text-slate-800 dark:text-white rounded-2xl text-[10px] sm:text-xs font-extrabold transition-all duration-200 active:scale-95">
+                    <i class="fa-brands fa-telegram text-sm text-sky-500"></i>
+                    <span>Kanal: <span class="text-indigo-600 dark:text-indigo-400">@yovvoyiroq</span></span>
+                </a>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center bg-white/50 dark:bg-slate-900/40 border border-white/40 dark:border-slate-800/40 hover:bg-white/70 dark:hover:bg-slate-800/60 rounded-2xl text-slate-600 dark:text-slate-300 transition-all duration-200 active:scale-90">
+                    <i id="themeIcon" class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING CORNER CONTACT BADGE -->
+    <div class="fixed bottom-4 right-4 z-50 opacity-80 hover:opacity-100 transition-all duration-200">
+        <a href="https://t.me/yomonboIa" target="_blank" class="glass-panel px-4 py-2.5 rounded-full text-[11px] font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 shadow-lg border border-white/45 hover:scale-105 transition-all">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            <span>Aloqa: @yomonboIa</span>
+        </a>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 relative">
+
+        <!-- LEFT SIDEBAR -->
+        <section class="w-full lg:w-80 flex flex-col gap-5 shrink-0">
+            
+            <!-- PROGRESS & STATISTICS -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3.5 flex items-center justify-between">
+                    <span>O'zlashtirish tahlili</span>
+                    <i class="fa-solid fa-brain text-indigo-500"></i>
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-emerald-500/5 dark:bg-emerald-500/10 p-3 rounded-2xl border border-emerald-500/10 dark:border-emerald-500/20 text-center">
+                        <p class="text-[9px] text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">To'g'ri</p>
+                        <p id="correctCountText" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-rose-500/5 dark:bg-rose-500/10 p-3 rounded-2xl border border-rose-500/10 dark:border-rose-500/20 text-center">
+                        <p class="text-[9px] text-rose-600 dark:text-rose-400 font-extrabold uppercase">Xato</p>
+                        <p id="wrongCountText" class="text-xl font-black text-rose-600 dark:text-rose-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div>
+                    <div class="flex justify-between text-xs font-extrabold text-slate-600 dark:text-slate-300 mb-1.5">
+                        <span>O'zlashtirilgan foiz:</span>
+                        <span id="progressBarPercentage" class="font-black text-indigo-600 dark:text-indigo-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden border border-white/40">
+                        <div id="progressBarFill" class="h-full bg-slate-700 dark:bg-slate-200 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold mt-2.5">
+                        <span id="answeredRatioText">Bajarildi: 0 / 306</span>
+                        <span id="bookmarkCountText">Saqlanganlar: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTROLS & CONFIGURATION -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300 flex flex-col gap-4">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center justify-between">
+                    <span>Sozlamalar</span>
+                    <i class="fa-solid fa-sliders text-slate-400"></i>
+                </h2>
+
+                <!-- Mode Switcher -->
+                <div class="flex bg-slate-200/50 dark:bg-slate-900/50 p-1 rounded-2xl border border-white/20 dark:border-slate-850">
+                    <button id="modeStudyBtn" onclick="changeQuizMode('study')" class="flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]">
+                        O'rganish
+                    </button>
+                    <button id="modeExamBtn" onclick="changeQuizMode('exam')" class="flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400">
+                        Imtihon
+                    </button>
+                </div>
+
+                <!-- Exam Timer -->
+                <div id="examTimerContainer" class="hidden">
+                    <div class="bg-rose-500/10 dark:bg-rose-500/15 border border-rose-500/20 rounded-2xl p-3 flex items-center justify-between text-rose-700 dark:text-rose-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-hourglass-half animate-spin text-xs"></i>
+                            <span class="text-xs font-black uppercase">Qolgan vaqt:</span>
+                        </div>
+                        <span id="examTimerText" class="font-mono text-sm font-black">60:00</span>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div>
+                    <label class="block text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Mavzular filtri:</label>
+                    <select id="categoryFilter" onchange="filterQuestions()" class="w-full bg-white/50 dark:bg-slate-900/40 border border-white/35 dark:border-slate-800/40 rounded-xl p-2.5 text-xs font-extrabold focus:outline-none focus:ring-1 focus:ring-indigo-400 text-slate-700 dark:text-slate-300">
+                        <option value="all">Barcha mavzular (306 ta savol)</option>
+                        <option value="phonetics">Phonetics & Phonology (Savol 1-83)</option>
+                        <option value="consonants">Consonants & Vowels (Savol 84-137)</option>
+                        <option value="theory">Speech Sounds Theory (Savol 138-196)</option>
+                        <option value="reading_rules">Reading Rules (Savol 197-254)</option>
+                        <option value="grammar">Theoretical Grammar (Savol 255-306)</option>
+                        <option value="bookmarked">Saqlangan qiyin savollar (★)</option>
+                    </select>
+                </div>
+
+                <!-- Search Input -->
+                <div>
+                    <label class="block text-[9px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Savollardan izlash:</label>
+                    <div class="relative">
+                        <input id="searchInput" oninput="filterQuestions()" type="text" placeholder="Kalit so'zni yozing..." class="w-full bg-white/50 dark:bg-slate-900/40 border border-white/35 dark:border-slate-800/40 rounded-xl pl-9 pr-4 py-2.5 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-400 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-[11px] text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- Reset and Shuffle Controls -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="shuffleCurrentQuestions()" class="p-2.5 bg-white/40 hover:bg-white/70 dark:bg-slate-900/30 dark:hover:bg-slate-800/40 border border-white/30 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-shuffle text-[10px]"></i>
+                        Aralashtirish
+                    </button>
+                    <button onclick="resetQuizState()" class="p-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-extrabold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-arrow-rotate-left text-[10px]"></i>
+                        Tozalash
+                    </button>
+                </div>
+            </div>
+
+            <!-- QUESTIONS NAVIGATION MAP -->
+            <div class="glass-panel rounded-3xl p-5 transition-all duration-300 flex flex-col flex-1 min-h-[220px] lg:max-h-[350px]">
+                <h2 class="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3 flex items-center justify-between">
+                    <span>Savollar xaritasi</span>
+                    <span id="filteredCountBadge" class="text-[10px] bg-slate-200 dark:bg-slate-800 px-2.5 py-0.5 rounded-full font-black text-slate-600 dark:text-slate-300">306/306</span>
+                </h2>
+                
+                <div id="questionsMapContainer" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                    <!-- Dynamic indicators injected here -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT WORKPLACE -->
+        <section class="flex-1 flex flex-col lg:flex-row gap-5">
+            
+            <!-- LEFT COLUMN: ACTIVE TEST COMPONENT -->
+            <div class="flex-1 flex flex-col gap-5 min-w-0">
+                <!-- CURRENT QUESTION CONTAINER -->
+                <div class="glass-panel rounded-[32px] p-6 sm:p-8 transition-all duration-300 flex flex-col gap-6 relative overflow-hidden">
+                    <div class="absolute inset-0 watermark-bg opacity-[0.05] pointer-events-none"></div>
+
+                    <!-- Question Header -->
+                    <div class="flex items-center justify-between gap-3 z-10">
+                        <div class="flex items-center gap-2">
+                            <span id="questionIndexBadge" class="px-3.5 py-1 bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-xs font-black rounded-full">SAVOL 1</span>
+                            <span id="questionSourceBadge" class="px-3.5 py-1 bg-white/50 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 text-[10px] font-bold rounded-full max-w-[150px] sm:max-w-[300px] truncate border border-white/20">Mavzu</span>
+                        </div>
+                        <button id="bookmarkBtn" onclick="toggleBookmarkActiveQuestion()" class="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-slate-400 dark:text-slate-500 transition-all active:scale-90">
+                            <i class="fa-solid fa-star text-base"></i>
+                        </button>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="z-10">
+                        <h3 id="questionTextDisplay" class="text-sm sm:text-base font-extrabold text-slate-850 dark:text-white leading-relaxed bg-white/35 dark:bg-slate-900/20 p-4 rounded-2xl border border-white/35 dark:border-slate-800/50">
+                            ...
+                        </h3>
+                    </div>
+
+                    <!-- Options List Container -->
+                    <div id="optionsListContainer" class="flex flex-col gap-3 z-10">
+                        <!-- Dynamic shuffled options will be loaded here -->
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/25 dark:border-slate-850 pt-5 mt-4 z-10">
+                        <div class="flex gap-2 w-full sm:w-auto">
+                            <button id="prevBtn" onclick="navigateToQuestion(-1)" class="flex-1 sm:flex-initial px-5 py-3 border border-white/30 dark:border-slate-800 rounded-xl hover:bg-white/40 dark:hover:bg-slate-800/30 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all text-slate-700 dark:text-slate-300">
+                                <i class="fa-solid fa-arrow-left"></i> Oldingisi
+                            </button>
+                            <button id="nextBtn" onclick="navigateToQuestion(1)" class="flex-1 sm:flex-initial px-5 py-3 bg-white/60 dark:bg-slate-800/40 hover:bg-white/80 dark:hover:bg-slate-850/55 border border-white/45 dark:border-slate-800 text-slate-850 dark:text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all">
+                                Keyingisi <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Finish Exam Action -->
+                        <div class="w-full sm:w-auto flex justify-end">
+                            <button id="examSubmitBtn" onclick="finishExamPrompt()" class="hidden w-full sm:w-auto px-6 py-3 bg-indigo-500 hover:bg-indigo-600 text-white font-black text-xs rounded-xl flex items-center justify-center gap-1.5 shadow-md hover:shadow-lg transition-all">
+                                <i class="fa-solid fa-square-check"></i> Imtihonni topshirish
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- EXPLANATION VIEW CARD (Study Mode Only) -->
+                <div id="explanationCard" class="bg-white/30 dark:bg-slate-900/10 border border-white/40 dark:border-slate-800/40 rounded-[32px] p-6 sm:p-8 shadow-sm transition-all duration-300 flex flex-col gap-3">
+                    <div class="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                        <i class="fa-solid fa-circle-info text-base text-indigo-500 dark:text-indigo-400"></i>
+                        <h4 class="text-xs font-black uppercase tracking-wider">Metodik tahlil va yechim</h4>
+                    </div>
+                    <div class="bg-white/40 dark:bg-slate-900/40 rounded-2xl p-4 border border-white/40 dark:border-slate-800/50">
+                        <p id="explanationTextDisplay" class="text-xs sm:text-sm font-semibold italic text-slate-700 dark:text-slate-300 leading-relaxed">
+                            ...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: INTERACTIVE WHITEBOARD AND LINGO-BOT -->
+            <div class="w-full lg:w-80 flex flex-col gap-5 shrink-0">
+                
+                <!-- LINGO-BOT ASSISTANT -->
+                <div class="glass-panel rounded-[32px] p-5 flex flex-col gap-3 items-center text-center">
+                    <div class="w-16 h-16 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full flex items-center justify-center border border-indigo-500/30">
+                        <!-- Animated SVG AI Robot -->
+                        <svg class="w-10 h-10 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="10" rx="2" />
+                            <circle cx="12" cy="5" r="2" />
+                            <path d="M12 7v4" />
+                            <line x1="8" y1="16" x2="8.01" y2="16" />
+                            <line x1="16" y1="16" x2="16.01" y2="16" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">"Ziyokor" AI Tutor</h4>
+                        <p id="aiTutorDialogue" class="text-xs text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                            Salom! Men sizning fonetika va grammatika fanidan virtual o'qituvchingizman. Savollarni yechishni boshlang va bilimingizni sinab ko'ring!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- THE INTERACTIVE SCRATCHPAD -->
+                <div class="glass-panel rounded-[32px] p-5 flex flex-col gap-3 flex-1">
+                    <div class="flex items-center justify-between border-b border-white/20 pb-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-pen-nib text-indigo-500"></i>
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">Tahlil Qoralamasi</span>
+                        </div>
+                        <button onclick="clearScratchpad()" class="text-[9px] px-2 py-1 bg-rose-500/10 text-rose-500 rounded-lg hover:bg-rose-500/20 font-bold transition-all">
+                            Tozalash
+                        </button>
+                    </div>
+
+                    <!-- Canvas Board -->
+                    <div class="relative flex-1 min-h-[160px] bg-white/40 dark:bg-slate-900/30 border border-slate-300/30 dark:border-slate-800/40 rounded-2xl overflow-hidden cursor-crosshair">
+                        <canvas id="scratchpadCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                        <div id="scratchpadHint" class="absolute inset-0 flex items-center justify-center pointer-events-none text-slate-400 text-[10px] font-semibold text-center p-4">
+                            Transkripsiyalar, tahlillar yoki qoidalarni yozib ko'rish uchun chizishni boshlang...
+                        </div>
+                    </div>
+
+                    <!-- Brush Configuration -->
+                    <div class="flex items-center justify-between gap-3 text-[10px] font-bold text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span>Rangi:</span>
+                            <div class="flex gap-1">
+                                <button onclick="setScratchpadColor('#6366f1')" class="w-4 h-4 rounded-full bg-indigo-500 border border-white/30"></button>
+                                <button onclick="setScratchpadColor('#10b981')" class="w-4 h-4 rounded-full bg-emerald-500 border border-white/30"></button>
+                                <button onclick="setScratchpadColor('#ef4444')" class="w-4 h-4 rounded-full bg-rose-500 border border-white/30"></button>
+                                <button id="eraseColorBtn" onclick="setScratchpadColor('eraser')" class="w-4 h-4 rounded flex items-center justify-center bg-slate-200 border border-white/30"><i class="fa-solid fa-eraser text-[8px] text-slate-600"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span>Qalinlik:</span>
+                            <input type="range" id="brushSizeSlider" min="1" max="10" value="3" class="w-16 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RESULT MODAL -->
+    <div id="examResultModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border border-white/40 dark:border-slate-800 rounded-[32px] max-w-lg w-full overflow-hidden shadow-2xl animate-scale-up">
+            
+            <div class="p-6 sm:p-8 flex flex-col items-center text-center border-b border-white/20 dark:border-slate-850">
+                <div class="w-16 h-16 bg-white/20 dark:bg-slate-900/40 text-slate-850 dark:text-white border border-white/30 dark:border-slate-800 rounded-full flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-graduation-cap animate-bounce text-indigo-500 dark:text-indigo-400"></i>
+                </div>
+                <h3 class="text-xl font-black text-slate-900 dark:text-white">Imtihon Yakunlandi!</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-bold">Fonetika va amaliy grammatika fanidan test tahlili.</p>
+
+                <!-- Numerical Statistics -->
+                <div class="my-6 grid grid-cols-3 gap-3 w-full">
+                    <div class="bg-white/40 dark:bg-slate-900/30 p-3.5 rounded-2xl text-center border border-white/20 dark:border-slate-800">
+                        <p class="text-[9px] font-black text-slate-500 dark:text-slate-400 uppercase">Yechildi</p>
+                        <p id="modalTotalAnswered" class="text-sm font-black text-slate-800 dark:text-white">0</p>
+                    </div>
+                    <div class="bg-emerald-500/10 p-3.5 rounded-2xl text-center border border-emerald-500/20">
+                        <p class="text-[9px] font-black text-emerald-500 uppercase">To'g'ri</p>
+                        <p id="modalCorrect" class="text-sm font-black text-emerald-600 dark:text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-rose-500/10 p-3.5 rounded-2xl text-center border border-rose-500/20">
+                        <p class="text-[9px] font-black text-rose-500 uppercase">Noto'g'ri</p>
+                        <p id="modalIncorrect" class="text-sm font-black text-rose-600 dark:text-rose-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Horizontal Percent Bar -->
+                <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-3 mb-2 overflow-hidden border border-white/20">
+                    <div id="modalPercentBar" class="h-full bg-slate-800 dark:bg-slate-200 rounded-full" style="width: 0%"></div>
+                </div>
+                <p id="modalPercentText" class="text-xs font-black text-slate-800 dark:text-white">Ko'rsatkich: 0%</p>
+                <p id="modalGradeText" class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-3 px-2 leading-relaxed"></p>
+            </div>
+
+            <div class="p-4 bg-white/20 dark:bg-slate-950/40 flex flex-col gap-2">
+                <button onclick="reviewExamAnswers()" class="w-full py-3 bg-slate-900 hover:bg-black dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-extrabold text-xs rounded-2xl transition-all shadow-sm">
+                    Xatolarni tahlil qilish (O'rganish rejimida)
+                </button>
+                <button onclick="closeModalAndReset()" class="w-full py-3 bg-white/40 hover:bg-white/60 dark:bg-slate-900/40 dark:hover:bg-slate-800/40 text-slate-800 dark:text-slate-300 border border-white/20 dark:border-slate-800 font-bold text-[10px] rounded-2xl transition-all">
+                    Qayta boshlash
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DATABASE PAYLOAD (All 306 questions encoded accurately) -->
+    <script>
+        const rawQuestionsData = [
+            { id: 1, q: "Phonetics is the study of:", answer: "pronunciation, transmission, and reception of speech sounds", options: ["language units only", "pronunciation, transmission, and reception of speech sounds", "spelling rules only", "sentence meaning only"], explain: "Fonetika nutq tovushlarining talaffuzi, uzatilishi va qabul qilinishini jismoniy jihatdan o'rganuvchi bo'limdir.", cat: "phonetics" },
+            { id: 2, q: "Phonology is primarily concerned with:", answer: "how we interpret and systematize sounds in a language", options: ["the acoustics of sound waves only", "how we interpret and systematize sounds in a language", "handwriting and punctuation", "vocabulary learning strategies"], explain: "Fonologiya tildagi tovushlarni tizimlashtirish va ularning vazifaviy xususiyatlarini o'rganadi.", cat: "phonetics" },
+            { id: 3, q: "A phone is:", answer: "the smallest meaningless unit of speech", options: ["the smallest meaningless unit of speech", "the smallest meaningful unit of grammar", "a written letter", "a syllable boundary"], explain: "Fona (phone) — nutqning eng kichik ma'nosiz jismoniy tovush birligidir.", cat: "phonetics" },
+            { id: 4, q: "A phoneme is:", answer: "the smallest unit distinguishing one word from another", options: ["the biggest unit of speech", "the smallest unit distinguishing one word from another", "always a vowel", "a type of sentence stress"], explain: "Fonema — so'z ma'nosini farqlovchi eng kichik nutq tovush birligidir (M: pen / ben).", cat: "phonetics" },
+            { id: 5, q: "Homophones are words that are similar in:", answer: "pronunciation, but different in spelling/meaning", options: ["spelling only", "pronunciation, but different in spelling/meaning", "meaning only", "grammar only"], explain: "Homofonlar — talaffuzi bir xil bo'lib, imlosi va ma'nosi har xil so'zlardir (M: knew / new).", cat: "phonetics" },
+            { id: 6, q: "How many vowel phonemes are stated for English?", answer: "20", options: ["12", "20", "24", "44"], explain: "Ingliz tilida jami 20 ta unli fonema mavjud bo'lib, ular monoftong va diftonglarga bo'linadi.", cat: "phonetics" },
+            { id: 7, q: "How many consonant phonemes are stated for English?", answer: "24", options: ["12", "20", "24", "26"], explain: "Ingliz tilida rasman 24 ta undosh fonema qabul qilingan.", cat: "phonetics" },
+            { id: 8, q: "Total English phonemes mentioned are:", answer: "44", options: ["26", "34", "44", "52"], explain: "Ingliz tilidagi unli va undosh fonemalar umumiy miqdori 44 tani tashkil qiladi.", cat: "phonetics" },
+            { id: 9, q: "A monophthong is:", answer: "a pure (unchanging) vowel sound", options: ["a complex sound of two vowel elements", "a pure (unchanging) vowel sound", "always nasal", "always voiceless"], explain: "Monoftong — talaffuzi o'zgarmas qoladigan bitta sof unli tovushdir.", cat: "phonetics" },
+            { id: 10, q: "How many monophthongs in English?", answer: "12", options: ["8", "10", "12", "20"], explain: "Ingliz tilida 12 ta monoftong (sof unli) mavjud.", cat: "phonetics" },
+            { id: 11, q: "A diphthong is:", answer: "a complex sound of two vowel elements in one syllable", options: ["a consonant cluster", "a complex sound of two vowel elements in one syllable", "a silent letter pattern", "a stress pattern only"], explain: "Diftong — bitta bo'g'inda birlashgan ikkita unli elementdan iborat murakkab tovushdir.", cat: "phonetics" },
+            { id: 12, q: "How many diphthongs?", answer: "8", options: ["6", "8", "10", "12"], explain: "Ingliz adabiy tilida (RP) 8 ta diftong mavjud.", cat: "phonetics" },
+            { id: 13, q: "Rounded vowels include:", answer: "[ɒ], [ɔ:], [ʊ], [u:] (and nuclei of some diphthongs)", options: ["[i:], [e], [æ]", "[ɒ], [ɔ:], [ʊ], [u:] (and nuclei of some diphthongs)", "[ɜ], [ə], [ɜ:] only", "only [æ] and [ɑ:]"], explain: "Lablangan unlilarni talaffuz qilganda lablar oldinga cho'zilib dumaloq shakl oladi.", cat: "phonetics" },
+            { id: 14, q: "Unrounded vowels include:", answer: "[i:], [ɪ], [e], [æ] (and others listed)", options: ["[ɔ:], [u:]", "[i:], [ɪ], [e], [æ] (and others listed)", "only [u]", "only diphthongs"], explain: "Lablanmagan unlilarda lablar neytral yoki cho'zilgan holatda qoladi.", cat: "phonetics" },
+            { id: 15, q: "Which group is classified as front vowels (monophthongs)?", answer: "[i:], [e], [æ]", options: ["[ɒ], [u], [ɑ:]", "[i:], [e], [æ]", "[ɜ], [ə], [ɜ:]", "[ʊ:], [u:], [ʊɪ]"], explain: "Oldingi qator unlilarini talaffuz etganda til oldinga intiladi (M: [i:]).", cat: "phonetics" },
+            { id: 16, q: "Bilabial consonants include:", answer: "[p], [b], [m], [w]", options: ["[f], [v]", "[p], [b], [m], [w]", "[θ], [ð]", "[s], [z]"], explain: "Ikki lab ishtirokida hosil bo'ladigan undoshlar (M: [p], [b], [m], [w]) qo'shlab undoshlari deyiladi.", cat: "phonetics" },
+            { id: 17, q: "Labio-dental consonants include:", answer: "[f], [v]", options: ["[f], [v]", "[p], [b]", "[k], [g]", "[r], [l]"], explain: "Lab-tish undoshlari pastki lab va yuqori tishlar orasida hosil bo'ladi: [f] va [v].", cat: "phonetics" },
+            { id: 18, q: "Voiced consonants listed include:", answer: "[b], [d], [g], [dʒ], [v], [ð], [z], [ʒ], [m], [n], [ŋ], [w], [l], [r], [j]", options: ["[p], [t], [k]", "[b], [d], [g], [dʒ], [v], [ð], [z], [ʒ], [m], [n], [ŋ], [w], [l], [r], [j]", "[f], [θ], [s], [ʃ], [h]", "only [m], [n]"], explain: "Jarangli undoshlarni talaffuz etishda un paychalari tebranib ton hosil qiladi.", cat: "phonetics" },
+            { id: 19, q: "Voiceless consonants listed include:", answer: "[p], [t], [k], [tʃ], [f], [θ], [s], [ʃ], [h]", options: ["[b], [d], [g]", "[p], [t], [k], [tʃ], [f], [θ], [s], [ʃ], [h]", "[m], [n], [ŋ]", "[l], [r], [j]"], explain: "Jarangsiz undoshlar talaffuzida un paychalari tebranmaydi, faqat shovqin eshitiladi.", cat: "phonetics" },
+            { id: 20, q: "English voiced consonants are described as:", answer: "lenis", options: ["fortis", "lenis", "nasal only", "diphthongised"], explain: "Jarangli undoshlar bo'shroq va kam kuch bilan talaffuz etilgani sababli 'lenis' deyiladi.", cat: "phonetics" },
+            { id: 21, q: "Which is correct about diphthongoids in Unit 2?", answer: "[i:] and [u:] are diphthongised", options: ["none exist", "[i:] and [u:] are diphthongised", "all vowels are diphthongoids", "only [æ] is diphthongoid"], explain: "[i:] va [u:] boshlanishi va oxiri biroz farqlangani uchun diftongoid unlilar deb yuritiladi.", cat: "phonetics" },
+            { id: 22, q: "The vowel in “food” is pronounced as:", answer: "[u:]", options: ["[ʊ]", "[u:]", "[ɒ]", "[ʌ]"], explain: "'Food' so'zidagi 'oo' uzoq cho'ziq [u:] unlisini beradi.", cat: "phonetics" },
+            { id: 23, q: "The vowel in “book” is pronounced as:", answer: "[ʊ]", options: ["[u:]", "[ʊ]", "[ɔ:]", "[ɑ:]"], explain: "'Book' so'zida 'k' harfi oldidagi 'oo' qisqa [ʊ] unlisini beradi.", cat: "phonetics" },
+            { id: 24, q: "The vowel in “bird”is pronounced as:", answer: "[ɜ:]", options: ["[ɜ:]", "[ɪ]", "[e]", "[ʌ]"], explain: "'Bird' so'zida 'ir' birikmasi o'rta-orqa uzoq [ɜ:] unlisini hosil qiladi.", cat: "phonetics" },
+            { id: 25, q: "The vowel in “ago” is pronounced as:", answer: "[ə]", options: ["[æ]", "[ʌ]", "[ə]", "[ɪ]"], explain: "Urg'usiz bo'g'indagi 'a' harfi neytral schwa [ə] unlisi kabi o'qiladi.", cat: "phonetics" },
+            { id: 26, q: "The letter combination “ee” usually gives:", answer: "[i:]", options: ["[ɪ]", "[e]", "[i:]", "[ə]"], explain: "'ee' birikmasi deyarli hamisha uzoq cho'ziq [i:] unlisini beradi (M: meet).", cat: "phonetics" },
+            { id: 27, q: "The letter combination “ea” in bread gives:", answer: "[e]", options: ["[i:]", "[e]", "[æ]", "[ɪ]"], explain: "'Bread' so'zida 'ea' istisno tariqasida qisqa [e] tovushini beradi.", cat: "phonetics" },
+            { id: 28, q: "The letter a in an open syllable is pronounced as:", answer: "[eɪ]", options: ["[æ]", "[eɪ]", "[ɑ:]", "[ʌ]"], explain: "Ochiq bo'g'inda 'a' harfi alifboda o'qilgani kabi [eɪ] diftongini beradi.", cat: "phonetics" },
+            { id: 29, q: "The letter a before r is pronounced as:", answer: "[ɑ:]", options: ["[æ]", "[eɪ]", "[ɑ:]", "[ʌ]"], explain: "'r' harfi oldidan kelgan 'a' harfi uzoq orqa [ɑ:] unlisini hosil qiladi (M: car).", cat: "phonetics" },
+            { id: 30, q: "The letter o in home is pronounced as:", answer: "[əʊ]", options: ["[ɒ]", "[əʊ]", "[ɔ:]", "[ʌ]"], explain: "Ochiq bo'g'inda 'o' harfi [əʊ] (yoki [oʊ]) diftongini beradi.", cat: "phonetics" },
+            { id: 31, q: "The letter o in not is pronounced as:", answer: "[ɒ]", options: ["[əʊ]", "[ɒ]", "[ɔ:]", "[ɑ:]"], explain: "Yopiq bo'g'inda 'o' harfi qisqa [ɒ] unlisini beradi.", cat: "phonetics" },
+            { id: 32, q: "The letter oo in moon gives:", answer: "[u:]", options: ["[ʊ]", "[u:]", "[ɔ:]", "[ʌ]"], explain: "'Moon' so'zidagi 'oo' uzoq cho'ziq [u:] unlisini beradi.", cat: "phonetics" },
+            { id: 33, q: "The letter oo in good gives:", answer: "[ʊ]", options: ["[u:]", "[ʊ]", "[ɒ]", "[ə]"], explain: "'d' harfi oldidan kelgan 'oo' qisqa [ʊ] unlisini beradi.", cat: "phonetics" },
+            { id: 34, q: "The letter ow in now gives:", answer: "[aʊ]", options: ["[əʊ]", "[ɔ:]", "[aʊ]", "[u:]"], explain: "'Now' so'zida 'ow' birikmasi [aʊ] diftongini beradi.", cat: "phonetics" },
+            { id: 35, q: "The letter ow in know gives:", answer: "[əʊ]", options: ["[aʊ]", "[ɒ]", "[əʊ]", "[ʌ]"], explain: "'Know' so'zida 'ow' [əʊ] diftongini beradi.", cat: "phonetics" },
+            { id: 36, q: "Which is a voiceless consonant?", answer: "[s]", options: ["[b]", "[d]", "[z]", "[s]"], explain: "[s] undoshi hech qanday un paychalari tebranishisiz, faqat shovqin yordamida hosil bo'ladi.", cat: "phonetics" },
+            { id: 37, q: "Which is a voiced consonant?", answer: "[g]", options: ["[p]", "[t]", "[k]", "[g]"], explain: "[g] portlovchi undoshi jarangli undosh hisoblanadi (un paychalari tebranadi).", cat: "phonetics" },
+            { id: 38, q: "Which is a nasal consonant?", answer: "[m]", options: ["[b]", "[m]", "[v]", "[z]"], explain: "[m] undoshini aytganda yumshoq tanglay pastga tushib, havo burun bo'shlig'i orqali chiqadi.", cat: "phonetics" },
+            { id: 39, q: "Which consonant is bilabial?", answer: "[p]", options: ["[f]", "[v]", "[p]", "[θ]"], explain: "[p] lab-lab undoshi hisoblanadi (talaffuzda lablar jipslashadi).", cat: "phonetics" },
+            { id: 40, q: "Which consonant is labio-dental?", answer: "[f]", options: ["[p]", "[b]", "[f]", "[k]"], explain: "[f] undoshi pastki lab va yuqori tishlarning tegishi natijasida hosil bo'ladi.", cat: "phonetics" },
+            { id: 41, q: "Phonetics is the study of:", answer: "pronunciation, transmission, and reception of speech sounds", options: ["language units only", "pronunciation, transmission, and reception of speech sounds", "spelling rules only", "sentence meaning only"], explain: "Fonetika nutq tovushlarining talaffuzi, uzatilishi va qabul qilinishini o'rganadigan bo'limdir.", cat: "theory" },
+            { id: 42, q: "Phonology is primarily concerned with:", answer: "how we interpret and systematize sounds in a language", options: ["the acoustics of sound waves only", "how we interpret and systematize sounds in a language", "handwriting and punctuation", "vocabulary learning strategies"], explain: "Fonologiya tildagi tovushlar tizimi va ularning ijtimoiy-funksional vazifalarini tadqiq etadi.", cat: "theory" },
+            { id: 43, q: "A phone is:", answer: "the smallest meaningless unit of speech", options: ["the smallest meaningless unit of speech", "the smallest meaningful unit of grammar", "a written letter", "a syllable boundary"], explain: "Fona (phone) nutqning eng kichik va ma'noga ega bo'lmagan jismoniy tovush birligidir.", cat: "theory" },
+            { id: 44, q: "A phoneme is:", answer: "the smallest unit distinguishing one word from another", options: ["the biggest unit of speech", "the smallest unit distinguishing one word from another", "always a vowel", "a type of sentence stress"], explain: "Fonema so'z ma'nolarini bir-biridan farqlash vazifasini bajaruvchi eng kichik birlikdir.", cat: "theory" },
+            { id: 45, q: "Homophones are words that are similar in:", answer: "pronunciation, but different in spelling/meaning", options: ["spelling only", "pronunciation, but different in spelling/meaning", "meaning only", "grammar only"], explain: "Homofonlar - talaffuzi bir xil, lekin imlosi va ma'nosi har xil so'zlar.", cat: "theory" },
+            { id: 46, q: "How many vowel phonemes are stated for English?", answer: "20", options: ["12", "20", "24", "44"], explain: "Ingliz tilida jami 20 ta unli fonema (12 ta monoftong va 8 ta diftong) mavjud.", cat: "theory" },
+            { id: 47, q: "How many consonant phonemes are stated for English?", answer: "24", options: ["12", "20", "24", "26"], explain: "Ingliz tilida jami 24 ta undosh fonema mavjud.", cat: "theory" },
+            { id: 48, q: "Total English phonemes mentioned are:", answer: "44", options: ["26", "34", "44", "52"], explain: "Ingliz tilida jami 44 ta fonema (20 ta unli + 24 ta undosh) tasniflangan.", cat: "theory" },
+            { id: 49, q: "A monophthong is:", answer: "a pure (unchanging) vowel sound", options: ["a complex sound of two vowel elements", "a pure (unchanging) vowel sound", "always nasal", "always voiceless"], explain: "Monoftong - talaffuz davomida sifati barqaror qoladigan yakka, sof unli tovush.", cat: "theory" },
+            { id: 50, q: "How many monophthongs in English?", answer: "12", options: ["8", "10", "12", "20"], explain: "Ingliz tilida jami 12 ta monoftong unli tovush mavjud.", cat: "theory" },
+            { id: 51, q: "A diphthong is:", answer: "a complex sound of two vowel elements in one syllable", options: ["a consonant cluster", "a complex sound of two vowel elements in one syllable", "a silent letter pattern", "a stress pattern only"], explain: "Diftong - bitta bo'g'inda joylashgan, bir unlidan ikkinchisiga silliq o'tadigan murakkab tovush.", cat: "theory" },
+            { id: 52, q: "How many diphthongs?", answer: "8", options: ["6", "8", "10", "12"], explain: "Ingliz tilida 8 ta asosiy diftong mavjud.", cat: "theory" },
+            { id: 53, q: "Rounded vowels include:", answer: "[ɒ], [ɔ:], [ʊ], [u:]", options: ["[i:], [e], [æ]", "[ɒ], [ɔ:], [ʊ], [u:]", "[ɜ:], [ə] only", "[aɪ], [aʊ] only"], explain: "Lablangan unlilarni aytganda lablar yumaloq shaklga kiradi (M: [u:]).", cat: "consonants" },
+            { id: 54, q: "Unrounded vowels include:", answer: "[i:], [ɪ], [e], [æ] (and others listed)", options: ["[ɔ:], [u:]", "[i:], [ɪ], [e], [æ] (and others listed)", "only [u]", "only diphthongs"], explain: "Lablanmagan unlilarda lablar cho'ziladi yoki neytral holatda qoladi.", cat: "consonants" },
+            { id: 55, q: "Which group is classified as front vowels (monophthongs)?", answer: "[i:], [e], [æ]", options: ["[ɒ], [u], [ɑ:]", "[i:], [e], [æ]", "[ɜ], [ə], [ɜ:]", "[ʊ:], [u:], [ʊɪ]"], explain: "Oldingi qator unlilari tilning old qismini tanglayga ko'tarilishi orqali hosil bo'ladi.", cat: "consonants" },
+            { id: 56, q: "Bilabial consonants include:", answer: "[p], [b], [m], [w]", options: ["[f], [v]", "[p], [b], [m], [w]", "[θ], [ð]", "[s], [z]"], explain: "Ikki lab yordamida hosil qilinadigan undoshlar qo'shlab undoshlari deyiladi.", cat: "consonants" },
+            { id: 57, q: "Labio-dental consonants are:", answer: "[f], [v]", options: ["[p], [b]", "[f], [v]", "[t], [d]", "[k], [g]"], explain: "Pastki lab va yuqori tishlarning jipslashuvidan hosil bo'luvchi undoshlar.", cat: "consonants" },
+            { id: 58, q: "Voiced consonants listed include:", answer: "[b], [d], [g], [dʒ], [v], [ð], [z], [ʒ], [m], [n], [ŋ], [w], [l], [r], [j]", options: ["[p], [t], [k]", "[b], [d], [g], [dʒ], [v], [ð], [z], [ʒ], [m], [n], [ŋ], [w], [l], [r], [j]", "[f], [θ], [s], [ʃ], [h]", "only [m], [n]"], explain: "Un paychalari tebranib, ton hosil qilishi natijasida jarangli undoshlar hosil bo'ladi.", cat: "consonants" },
+            { id: 59, q: "Voiceless consonants listed include:", answer: "[p], [t], [k], [tʃ], [f], [θ], [s], [ʃ], [h]", options: ["[b], [d], [g]", "[p], [t], [k], [tʃ], [f], [θ], [s], [ʃ], [h]", "[m], [n], [ŋ]", "[l], [r], [j]"], explain: "Jarangsiz undoshlar talaffuzida un paychalari tebranmaydi, faqat shovqin eshitiladi.", cat: "consonants" },
+            { id: 60, q: "English voiced consonants are described as:", answer: "lenis", options: ["fortis", "lenis", "nasal only", "diphthongised"], explain: "Ingliz tilida jarangli undoshlar sustroq asab-muskul quvvati bilan hosil qilinib, lenis deyiladi.", cat: "consonants" },
+            { id: 61, q: "Which is correct about diphthongoids in Unit 2?", answer: "[i:] and [u:] are diphthongised", options: ["none exist", "[i:] and [u:] are diphthongised", "all vowels are diphthongoids", "only [æ] is diphthongoid"], explain: "[i:] va [u:] unlilari boshlanishida biroz boshqa unli element sezilishi bois diftongoidlar deyiladi.", cat: "consonants" },
+            { id: 62, q: "The vowel in “food” is pronounced as:", answer: "[u:]", options: ["[ʊ]", "[u:]", "[ɒ]", "[ʌ]"], explain: "'Food' so'zidagi 'oo' uzoq cho'ziq [u:] unlisini beradi.", cat: "consonants" },
+            { id: 63, q: "The vowel in “book” is pronounced as:", answer: "[ʊ]", options: ["[u:]", "[ʊ]", "[ɔ:]", "[ɑ:]"], explain: "'Book' so'zida 'oo' birikmasi qisqa [ʊ] unlisini beradi.", cat: "consonants" },
+            { id: 64, q: "The vowel in “bird”is pronounced as:", answer: "[ɜ:]", options: ["[ɜ:]", "[ɪ]", "[e]", "[ʌ]"], explain: "'ir' harflari birgalikda uzoq o'rta-orqa [ɜ:] unlisini hosil qiladi.", cat: "consonants" },
+            { id: 65, q: "The vowel in “ago” is pronounced as:", answer: "[ə]", options: ["[æ]", "[ʌ]", "[ə]", "[ɪ]"], explain: "Urg'usiz bo'g'indagi 'a' harfi neytral schwa [ə] tovushiga aylanadi.", cat: "consonants" },
+            { id: 66, q: "The letter combination “ee” usually gives:", answer: "[i:]", options: ["[ɪ]", "[e]", "[i:]", "[ə]"], explain: "'ee' birikmasi har doim uzoq [i:] unlisini hosil qiladi (M: see, tree).", cat: "consonants" },
+            { id: 67, q: "The letter combination “ea” in bread gives:", answer: "[e]", options: ["[i:]", "[e]", "[æ]", "[ɪ]"], explain: "Istisno holat sifatida 'bread' so'zida 'ea' qisqa [e] tovushini beradi.", cat: "consonants" },
+            { id: 68, q: "The letter a in an open syllable is pronounced as:", answer: "[eɪ]", options: ["[æ]", "[eɪ]", "[ɑ:]", "[ʌ]"], explain: "Ochiq bo'g'indagi 'a' harfi alifbodagidek [eɪ] diftongini beradi.", cat: "consonants" },
+            { id: 69, q: "The letter a before r is pronounced as:", answer: "[ɑ:]", options: ["[æ]", "[eɪ]", "[ɑ:]", "[ʌ]"], explain: "'r' harfi oldidan kelgan 'a' harfi uzoq orqa [ɑ:] unlisini beradi.", cat: "consonants" },
+            { id: 70, q: "The letter o in home is pronounced as:", answer: "[əʊ]", options: ["[ɒ]", "[əʊ]", "[ɔ:]", "[ʌ]"], explain: "Ochiq bo'g'indagi 'o' harfi [əʊ] diftongini beradi.", cat: "consonants" },
+            { id: 71, q: "The letter o in not is pronounced as:", answer: "[ɒ]", options: ["[əʊ]", "[ɒ]", "[ɔ:]", "[ɑ:]"], explain: "Yopiq bo'g'indagi 'o' harfi qisqa [ɒ] unlisi sifatida talaffuz qilinadi.", cat: "consonants" },
+            { id: 72, q: "The letter oo in moon gives:", answer: "[u:]", options: ["[ʊ]", "[u:]", "[ɔ:]", "[ʌ]"], explain: "'Moon' so'zidagi 'oo' uzoq [u:] unlisini beradi.", cat: "consonants" },
+            { id: 73, q: "The letter oo in good gives:", answer: "[ʊ]", options: ["[u:]", "[ʊ]", "[ɒ]", "[ə]"], explain: "'d' harfi oldidagi 'oo' qisqa [ʊ] unlisi kabi talaffuz etiladi.", cat: "consonants" },
+            { id: 74, q: "The letter ow in now gives:", answer: "[aʊ]", options: ["[əʊ]", "[ɔ:]", "[aʊ]", "[u:]"], explain: "'Now' so'zidagi 'ow' birikmasi [aʊ] diftongini beradi.", cat: "consonants" },
+            { id: 75, q: "The letter ow in know gives:", answer: "[əʊ]", options: ["[aʊ]", "[ɒ]", "[əʊ]", "[ʌ]"], explain: "'Know' so'zidagi 'ow' [əʊ] diftongini beradi.", cat: "consonants" },
+            { id: 76, q: "Which is a voiceless consonant?", answer: "[s]", options: ["[b]", "[d]", "[z]", "[s]"], explain: "[s] undoshi un paychalari tebranishisiz, faqat shovqindan iborat jarangsiz undoshdir.", cat: "consonants" },
+            { id: 77, q: "Which is a voiced consonant?", answer: "[g]", options: ["[p]", "[t]", "[k]", "[g]"], explain: "[g] undoshi un paychalari faol ishtirok etuvchi jarangli undoshdir.", cat: "consonants" },
+            { id: 78, q: "Which is a nasal consonant?", answer: "[m]", options: ["[b]", "[m]", "[v]", "[z]"], explain: "[m] undoshini aytganda yumshoq tanglay tushib, havo burundan chiqadi.", cat: "consonants" },
+            { id: 79, q: "Which consonant is bilabial?", answer: "[p]", options: ["[f]", "[v]", "[p]", "[θ]"], explain: "[p] - lab-lab (qo'shlab) to'siqli portlovchi undoshdir.", cat: "consonants" },
+            { id: 80, q: "Which consonant is labio-dental?", answer: "[f]", options: ["[p]", "[b]", "[f]", "[k]"], explain: "[f] - lab-tish tirqishli jarangsiz undoshidir.", cat: "consonants" },
+            { id: 81, q: "Which consonant is alveolar?", answer: "[s]", options: ["[θ]", "[s]", "[k]", "[h]"], explain: "[s] undoshi til uchi va milk (alveola) teshigi orasida hosil bo'ladi.", cat: "consonants" },
+            { id: 82, q: "Which consonant is palato-alveolar?", answer: "[ʃ]", options: ["[s]", "[z]", "[ʃ]", "[θ]"], explain: "[ʃ] - milk-tanglay tirqishli shovqinli jarangsiz undoshdir.", cat: "consonants" },
+            { id: 83, q: "Which consonant is glottal?", answer: "[h]", options: ["[k]", "[h]", "[ŋ]", "[r]"], explain: "[h] - bo'g'iz un paychalari orasidagi tirqishda hosil bo'luvchi undoshdir.", cat: "consonants" },
+            { id: 84, q: "The consonants [θ] and [ð] are:", answer: "dental", options: ["alveolar", "dental", "velar", "glottal"], explain: "[θ] va [ð] - tishlararo (dental) undoshlar guruhiga mansubdir.", cat: "consonants" },
+            { id: 85, q: "Intonation belongs to:", answer: "suprasegmental features", options: ["vowels", "consonants", "suprasegmental features", "letters"], explain: "Intonatsiya (ohang) nutqning bo'g'indan katta bo'lgan suprasegmental xususiyatidir.", cat: "consonants" },
+            { id: 86, q: "Word stress affects:", answer: "pronunciation", options: ["spelling", "pronunciation", "punctuation", "writing only"], explain: "So'z urg'usi so'zdagi unlilarning to'g'ri va aniq talaffuz etilishini ta'minlaydi.", cat: "consonants" },
+            { id: 87, q: "Sentence stress affects:", answer: "meaning of an utterance", options: ["meaning of an utterance", "spelling only", "grammar only", "handwriting"], explain: "Gap urg'usi gapdagi eng muhim so'z yoki tushunchani ta'kidlab, gap ma'nosini belgilaydi.", cat: "consonants" },
+            { id: 88, q: "British English pronunciation is used in the book because:", answer: "it is original and standard for teaching", options: ["it is easier", "it is original and standard for teaching", "it has no variation", "it is identical to American English"], explain: "O'quv qo'llanmalarda adabiy Britaniya talaffuzi (RP) o'qitish standarti sifatida olingan.", cat: "consonants" },
+            { id: 89, q: "Dialect variation depends on:", answer: "geography and social factors", options: ["geography and social factors", "punctuation", "handwriting", "spelling only"], explain: "Sheva yoki lahja variantlari geografik hudud hamda ijtimoiy qatlamlarga qarab shakllanadi.", cat: "consonants" },
+            { id: 90, q: "Articulatory phonetics studies:", answer: "speech organs and their movements", options: ["sound waves", "speech organs and their movements", "brain perception", "spelling"], explain: "Artikulyatsion fonetika nutq a'zolari va ularning tovush hosil qilishdagi harakatini o'rganadi.", cat: "consonants" },
+            { id: 91, q: "How many diphthongoids are mentioned?", answer: "2", options: ["1", "2", "3", "4"], explain: "Tizimda 2 ta diphthongoid ([i:] va [u:]) unlilari tasniflangan.", cat: "consonants" },
+            { id: 92, q: "Which vowels are diphthongoids?", answer: "[i:], [u:]", options: ["[æ], [ʌ]", "[i:], [u:]", "[ɪ], [ʊ]", "[e], [ɒ]"], explain: "[i:] va [u:] boshlanishi va oxirida talaffuz o'zgarishi tufayli diftongoidlar deyiladi.", cat: "consonants" },
+            { id: 93, q: "The vowel [ə] usually appears in:", answer: "unstressed syllables", options: ["stressed syllables", "unstressed syllables", "open syllables", "long vowels"], explain: "Neytral schwa [ə] unlisi deyarli hamisha urg'usiz zaif bo'g'inlarda keladi.", cat: "consonants" },
+            { id: 94, q: "The vowel [ə] is called:", answer: "schwa", options: ["schwa", "glide", "nucleus", "stress"], explain: "Ingliz tili fonetikasida neytral va eng ko'p qo'llanadigan bu unli 'schwa' deb nomlanadi.", cat: "consonants" },
+            { id: 95, q: "The vowel [ə] is classified as:", answer: "central", options: ["long", "tense", "central", "diphthong"], explain: "[ə] unlisi tilning o'rta (markaziy) qismida hosil bo'ladi.", cat: "consonants" },
+            { id: 96, q: "Which vowel occurs in teacher (final syllable)?", answer: "[ə]", options: ["[æ]", "[ɪ]", "[ə]", "[e]"], explain: "'Teacher' so'zining oxirgi urg'usiz bo'g'inida [ə] tovushi eshitiladi.", cat: "consonants" },
+            { id: 97, q: "Which vowel occurs in mother (second syllable)?", answer: "[ə]", options: ["[ʌ]", "[ə]", "[ɒ]", "[i:]"], explain: "'Mother' so'zining ikkinchi urg'usiz bo'g'inida schwa [ə] unlisi bor.", cat: "consonants" },
+            { id: 98, q: "Which is NOT a vowel classification principle?", answer: "word meaning", options: ["tongue position", "lip position", "vowel length", "word meaning"], explain: "Tovushlarni tasniflashda so'z ma'nosi emas, balki til, lab va unli uzunligi kabi artikulyatsion belgilar olinadi.", cat: "consonants" },
+            { id: 99, q: "Which vowel is front-retracted?", answer: "[ɪ]", options: ["[i:]", "[ɪ]", "[u:]", "[ɔ:]"], explain: "[ɪ] qisqa unlisi til oldi-orqaga chekingan (front-retracted) unli hisoblanadi.", cat: "consonants" },
+            { id: 100, q: "Which vowel is back-advanced?", answer: "[ɑ:]", options: ["[ɑ:]", "[e]", "[ɪ]", "[æ]"], explain: "[ɑ:] uzoq unlisi tilning orqa qismi biroz oldinga siljishi (back-advanced) bilan hosil bo'ladi.", cat: "consonants" },
+            { id: 101, q: "Which is a short vowel?", answer: "[ʊ]", options: ["[ɑ:]", "[u:]", "[ɜ:]", "[ʊ]"], explain: "[ʊ] unlisi qisqa va bo'shashgan (lax) monoftongdir.", cat: "reading_rules" },
+            { id: 102, q: "Which is a long vowel?", answer: "[ɜ:]", options: ["[ɪ]", "[e]", "[æ]", "[ɜ:]"], explain: "[ɜ:] - cho'ziq, markaziy urg'uli unli tovushdir.", cat: "reading_rules" },
+            { id: 103, q: "Which vowel is in law?", answer: "[ɔ:]", options: ["[ɒ]", "[ɔ:]", "[ɑ:]", "[ʌ]"], explain: "'Law' so'zidagi 'aw' harflari uzoq ochiq [ɔ:] unlisini beradi.", cat: "reading_rules" },
+            { id: 104, q: "Which vowel is in warm?", answer: "[ɔ:]", options: ["[ɑ:]", "[ɔ:]", "[ɒ]", "[ʊ]"], explain: "'Warm' so'zida 'w'dan keyingi 'ar' uzoq [ɔ:] tovushini beradi.", cat: "reading_rules" },
+            { id: 105, q: "Which vowel is in near?", answer: "[ɪə]", options: ["[ɪə]", "[eə]", "[aɪ]", "[ɔɪ]"], explain: "'Near' so'zidagi 'ear' birikmasi [ɪə] diftongini hosil qiladi.", cat: "reading_rules" },
+            { id: 106, q: "Which vowel is in care?", answer: "[eə]", options: ["[ɪə]", "[eə]", "[aʊ]", "[əʊ]"], explain: "'Care' so'zidagi 'are' birikmasi [eə] diftongini hosil qiladi.", cat: "reading_rules" },
+            { id: 107, q: "Which vowel is in boy?", answer: "[ɔɪ]", options: ["[aɪ]", "[aʊ]", "[ɔɪ]", "[eɪ]"], explain: "'Boy' so'zidagi 'oy' birikmasi [ɔɪ] diftongini beradi.", cat: "reading_rules" },
+            { id: 108, q: "Which vowel is in house?", answer: "[aʊ]", options: ["[aɪ]", "[eɪ]", "[aʊ]", "[əʊ]"], explain: "'House' so'zidagi 'ou' birikmasi [aʊ] diftongini beradi.", cat: "reading_rules" },
+            { id: 109, q: "Which vowel is in name?", answer: "[eɪ]", options: ["[æ]", "[eɪ]", "[ɑ:]", "[ʌ]"], explain: "'Name' so'zi ochiq bo'g'inda bo'lgani uchun 'a' [eɪ] diftongini beradi.", cat: "reading_rules" },
+            { id: 110, q: "Which vowel is in train?", answer: "[eɪ]", options: ["[e]", "[æ]", "[eɪ]", "[ɪ]"], explain: "'Train' so'zidagi 'ai' birikmasi [eɪ] diftongini beradi.", cat: "reading_rules" },
+            { id: 111, q: "Which vowel is in time?", answer: "[aɪ]", options: ["[eɪ]", "[aɪ]", "[ɪ]", "[əʊ]"], explain: "Ochiq bo'g'indagi 'i' harfi [aɪ] diftongini beradi.", cat: "reading_rules" },
+            { id: 112, q: "Which vowel is in phone?", answer: "[əʊ]", options: ["[ɒ]", "[ɔ:]", "[əʊ]", "[aʊ]"], explain: "'Phone' ochiq bo'g'inda bo'lgani uchun 'o' [əʊ] diftongini beradi.", cat: "reading_rules" },
+            { id: 113, q: "Which vowel is in tourist (first syllable)?", answer: "[ʊə]", options: ["[ʊə]", "[ɔɪ]", "[eə]", "[aɪ]"], explain: "'Tourist' so'zining birinchi bo'g'inidagi 'ou' [ʊə] diftongini beradi.", cat: "reading_rules" },
+            { id: 114, q: "Which vowel is in pure?", answer: "[ʊə]", options: ["[ɪə]", "[eə]", "[ʊə]", "[aʊ]"], explain: "'Pure' so'zida 'ure' birikmasi [ʊə] diftongini hosil qiladi.", cat: "reading_rules" },
+            { id: 115, q: "Which vowel is in fire?", answer: "[aɪə]", options: ["[aɪ]", "[aɪə]", "[eɪ]", "[ɪə]"], explain: "'Fire' so'zidagi 'ire' triftong [aɪə] tovushini hosil qiladi.", cat: "reading_rules" },
+            { id: 116, q: "Which vowel is in power?", answer: "[aʊə]", options: ["[aɪə]", "[aʊə]", "[eə]", "[ɔɪ]"], explain: "'Power' so'zidagi 'ower' triftong [aʊə] tovushini hosil qiladi.", cat: "reading_rules" },
+            { id: 117, q: "Which vowel is in noise?", answer: "[ɔɪ]", options: ["[aɪ]", "[aʊ]", "[ɔɪ]", "[eɪ]"], explain: "'Noise' so'zidagi 'oi' birikmasi [ɔɪ] diftongini beradi.", cat: "reading_rules" },
+            { id: 118, q: "Which vowel is in sure?", answer: "[ʊə]", options: ["[ɪə]", "[ʊə]", "[eə]", "[aɪ]"], explain: "'Sure' so'zidagi 'ure' [ʊə] diftongini beradi.", cat: "reading_rules" },
+            { id: 119, q: "Which vowel is in there?", answer: "[eə]", options: ["[ɪə]", "[eə]", "[aɪ]", "[əʊ]"], explain: "'There' so'zidagi 'ere' [eə] diftongini hosil qiladi.", cat: "reading_rules" },
+            { id: 120, q: "Which vowel is in beer?", answer: "[ɪə]", options: ["[eə]", "[ɪə]", "[aɪ]", "[ɔɪ]"], explain: "'Beer' so'zidagi 'ee' va 'r' birgalikda [ɪə] diftongini beradi.", cat: "reading_rules" },
+            { id: 121, q: "Which vowel is in poor (BrE)?", answer: "[ʊə]", options: ["[ʊə]", "[ɔɪ]", "[aʊ]", "[eɪ]"], explain: "'Poor' so'zida 'oo' va 'r' birikmasi [ʊə] diftongini hosil qiladi.", cat: "reading_rules" },
+            { id: 122, q: "Which vowel is in chair?", answer: "[eə]", options: ["[ɪə]", "[eə]", "[aʊ]", "[əʊ]"], explain: "'Chair' so'zidagi 'air' birikmasi [eə] diftongini beradi.", cat: "reading_rules" },
+            { id: 123, q: "Which vowel is in ear?", answer: "[ɪə]", options: ["[eə]", "[ɪə]", "[aɪ]", "[ɔɪ]"], explain: "'Ear' so'zi mustaqil ravishda [ɪə] diftongini beradi.", cat: "reading_rules" },
+            { id: 124, q: "A consonant produced with a complete obstruction is:", answer: "occlusive", options: ["constrictive", "occlusive", "vowel", "diphthong"], explain: "Havo yo'lida to'liq to'siq (jipslashuv) hosil qilib talaffuz etiladigan undoshlar occlusive (to'siqli) deyiladi.", cat: "reading_rules" },
+            { id: 125, q: "A consonant produced with an incomplete obstruction is:", answer: "constrictive", options: ["occlusive", "constrictive", "plosive", "affricate"], explain: "Havo yo'lida to'liq bo'lmagan to'siq (tirqish) hosil qilib aytiladigan undoshlar constrictive (tirqishli) deyiladi.", cat: "reading_rules" },
+            { id: 126, q: "[p] belongs to:", answer: "plosives", options: ["fricatives", "plosives", "vowels", "diphthongs"], explain: "[p] - to'siqli portlovchi (plosive) jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 127, q: "[tʃ] belongs to:", answer: "affricates", options: ["plosives", "affricates", "nasals", "laterals"], explain: "[tʃ] - qorishiq (affricate) jarangsiz milk-tanglay undoshidir.", cat: "reading_rules" },
+            { id: 128, q: "[f] belongs to:", answer: "fricatives", options: ["fricatives", "plosives", "affricates", "vowels"], explain: "[f] - lab-tish tirqishli (fricative) jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 129, q: "[m] belongs to:", answer: "sonorants", options: ["fricatives", "sonorants", "affricates", "diphthongs"], explain: "[m] - shovqinga nisbatan ton ustunlik qiluvchi burun sonorandidir.", cat: "reading_rules" },
+            { id: 130, q: "[ŋ] is:", answer: "nasal consonant", options: ["oral consonant", "nasal consonant", "vowel", "diphthong"], explain: "[ŋ] - til orqa burun sonorandidir (soft palate tushadi).", cat: "reading_rules" },
+            { id: 131, q: "[h] is:", answer: "glottal consonant", options: ["glottal consonant", "bilabial consonant", "dental consonant", "vowel"], explain: "[h] - bo'g'iz (glottal) tirqishli jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 132, q: "[k] is articulated as:", answer: "velar (backlingual)", options: ["dental", "velar (backlingual)", "labio-dental", "post-alveolar"], explain: "[k] - til orqa (velar/backlingual) portlovchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 133, q: "[j] is:", answer: "mediolingual", options: ["mediolingual", "bilabial", "glottal", "dental"], explain: "[j] - til o'rta (mediolingual) sirg'aluvchi sonorantdir.", cat: "reading_rules" },
+            { id: 134, q: "[θ] is:", answer: "dental", options: ["alveolar", "dental", "velar", "bilabial"], explain: "[θ] - tishlararo (dental) sirg'aluvchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 135, q: "[s] is:", answer: "alveolar", options: ["alveolar", "dental", "glottal", "velar"], explain: "[s] - milk (alveolar) sirg'aluvchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 136, q: "[ʃ] is:", answer: "palato-alveolar", options: ["palato-alveolar", "bilabial", "glottal", "dental"], explain: "[ʃ] - milk-tanglay (palato-alveolar) jarangsiz sirg'aluvchidir.", cat: "reading_rules" },
+            { id: 137, q: "[r] is described as:", answer: "cacuminal post-alveolar", options: ["apical alveolar", "cacuminal post-alveolar", "bilabial nasal", "glottal fricative"], explain: "[r] - til uchi milk orqasiga bukilishi (cacuminal post-alveolar) bilan hosil bo'ladi.", cat: "reading_rules" },
+            { id: 138, q: "Labial consonants include:", answer: "[p], [b], [m], [w]", options: ["[p], [b], [m], [w]", "[t], [d], [n]", "[k], [g]", "[s], [z]"], explain: "Lab undoshlari lablarning ishtirokida hosil bo'ladi (M: [p, b, m, w]).", cat: "theory" },
+            { id: 139, q: "Labio-dental consonants are:", answer: "[f], [v]", options: ["[p], [b]", "[f], [v]", "[t], [d]", "[k], [g]"], explain: "Lab-tish undoshlariga faqat [f] va [v] undoshlari kiradi.", cat: "theory" },
+            { id: 140, q: "Oral consonants are produced when soft palate is:", answer: "raised", options: ["lowered", "raised", "blocked", "absent"], explain: "Og'iz undoshlarini aytganda yumshoq tanglay ko'tarilib, burun yo'lini to'sadi.", cat: "theory" },
+            { id: 141, q: "Nasal consonants are produced when soft palate is:", answer: "lowered", options: ["raised", "lowered", "tightened", "rounded"], explain: "Burun undoshlarida yumshoq tanglay tushib, havo oqimiga burun orqali chiqish imkonini beradi.", cat: "theory" },
+            { id: 142, q: "The vowel [u:] is:", answer: "long tense", options: ["short lax", "long tense", "short tense", "diphthong"], explain: "[u:] unlisi cho'ziq va asab-muskul tarangligi (tense) bilan aytiladi.", cat: "theory" },
+            { id: 143, q: "The vowel [ʊ] is:", answer: "short lax", options: ["long tense", "short lax", "long lax", "diphthong"], explain: "[ʊ] unlisi qisqa va asab-muskul tarangligisiz (lax) aytiladi.", cat: "theory" },
+            { id: 144, q: "The vowel [ɔ:] is:", answer: "long tense", options: ["long tense", "short lax", "diphthong", "consonant"], explain: "[ɔ:] unlisi cho'ziq, orqa qator lablangan unli hisoblanadi.", cat: "theory" },
+            { id: 145, q: "The vowel [ɒ] is:", answer: "short lax", options: ["long tense", "short lax", "long lax", "diphthong"], explain: "[ɒ] unlisi qisqa va tarang bo'lmagan (lax) orqa qator unlisidir.", cat: "theory" },
+            { id: 146, q: "The vowel [ɜ:] is:", answer: "long tense", options: ["long tense", "short lax", "diphthong", "consonant"], explain: "[ɜ:] - uzoq markaziy unli tovushdir.", cat: "theory" },
+            { id: 147, q: "The vowel [ə] is typically:", answer: "unstressed", options: ["stressed", "unstressed", "always long", "always rounded"], explain: "Schwa [ə] har doim urg'usiz (unstressed) bo'g'inlarda uchraydi.", cat: "theory" },
+            { id: 148, q: "“Rounded vowels” include (as listed):", answer: "[ɒ], [ɔ:], [ʊ], [u:]", options: ["[i:], [e], [æ]", "[ɒ], [ɔ:], [ʊ], [u:]", "[ɜ:], [ə] only", "[aɪ], [aʊ] only"], explain: "Lablar doirachasimon holatga keladigan unlilar [ɒ], [ɔ:], [ʊ], [u:] hisoblanadi.", cat: "theory" },
+            { id: 149, q: "The diphthong in day is:", answer: "[eɪ]", options: ["[aɪ]", "[eɪ]", "[ɔɪ]", "[əʊ]"], explain: "'Day' so'zidagi unli [eɪ] diftongini beradi.", cat: "theory" },
+            { id: 150, q: "The diphthong in go is:", answer: "[əʊ]", options: ["[əʊ]", "[aʊ]", "[eɪ]", "[ɪə]"], explain: "'Go' so'zidagi 'o' harfi [əʊ] diftongini beradi.", cat: "theory" },
+            { id: 151, q: "The diphthong in now is:", answer: "[aʊ]", options: ["[əʊ]", "[aʊ]", "[aɪ]", "[eə]"], explain: "'Now' so'zidagi 'ow' harflari [aʊ] diftongini beradi.", cat: "theory" },
+            { id: 152, q: "The diphthong in boy is:", answer: "[ɔɪ]", options: ["[ɔɪ]", "[aɪ]", "[aʊ]", "[eɪ]"], explain: "'Boy' so'zidagi 'oy' harflari [ɔɪ] diftongini beradi.", cat: "theory" },
+            { id: 153, q: "The diphthong in near is:", answer: "[ɪə]", options: ["[ɪə]", "[eə]", "[ʊə]", "[aɪ]"], explain: "'Near' so'zidagi 'ear' harflari [ɪə] diftongini beradi.", cat: "theory" },
+            { id: 154, q: "The diphthong in care is:", answer: "[eə]", options: ["[ɪə]", "[eə]", "[aʊ]", "[ɔɪ]"], explain: "'Care' so'zidagi 'are' harflari [eə] diftongini beradi.", cat: "theory" },
+            { id: 155, q: "The diphthong in sure is:", answer: "[ʊə]", options: ["[ʊə]", "[ɪə]", "[eə]", "[əʊ]"], explain: "'Sure' so'zidagi 'ure' harflari [ʊə] diftongini beradi.", cat: "theory" },
+            { id: 156, q: "A “glide” is:", answer: "the weaker part of diphthong", options: ["the stronger part of diphthong", "the weaker part of diphthong", "consonant closure", "word stress"], explain: "Diftongning ikkinchi zaifroq va silliq o'tuvchi qismi 'glide' (sirg'alish) deyiladi.", cat: "theory" },
+            { id: 157, q: "A “nucleus” is:", answer: "the prominent element", options: ["weaker element", "the prominent element", "silent letter", "sentence stress"], explain: "Diftongning birinchi, eng kuchli eshitiladigan asosiy qismi 'nucleus' (yadro) deyiladi.", cat: "theory" },
+            { id: 158, q: "“Lax vowels” are produced with:", answer: "less muscular tension", options: ["stronger muscular tension", "less muscular tension", "complete obstruction", "nasal airflow only"], explain: "Bo'shashgan (lax) unlilar kamroq asab-muskul tarangligi bilan aytiladi (qisqa unlilar).", cat: "theory" },
+            { id: 159, q: "“Tense vowels” are produced with:", answer: "stronger muscular tension", options: ["less muscular tension", "stronger muscular tension", "glottal stop", "lip teeth contact"], explain: "Tarang (tense) unlilar kuchli asab-muskul tarangligi bilan talaffuz qilinadi (uzoq unlilar).", cat: "theory" },
+            { id: 160, q: "Which is a front vowel?", answer: "[i:]", options: ["[u:]", "[ɔ:]", "[i:]", "[ɒ]"], explain: "[i:] unlisi til oldi (front) uzoq unlisidir.", cat: "theory" },
+            { id: 161, q: "Which is a central vowel?", answer: "[ɜ:]", options: ["[ɜ:]", "[i:]", "[u:]", "[æ]"], explain: "[ɜ:] unlisi til o'rta/markaziy (central) uzoq unlisidir.", cat: "theory" },
+            { id: 162, q: "Which is a back vowel?", answer: "[ɒ]", options: ["[e]", "[ɒ]", "[ɜ:]", "[ɪ]"], explain: "[ɒ] unlisi til orqa (back) qisqacha unlisidir.", cat: "theory" },
+            { id: 163, q: "Close (high) vowels include:", answer: "[i:], [ɪ], [u:], [ʊ]", options: ["[æ], [ɑ:]", "[i:], [ɪ], [u:], [ʊ]", "[ɒ], [ɔ:]", "[ʌ], [ə]"], explain: "Yopiq/yuqori unlilar talaffuzida og'iz bo'shlig'i torayadi, til tanglayga yaqinlashadi.", cat: "theory" },
+            { id: 164, q: "Open (low) vowels include:", answer: "[æ], [ɑ:], [ɒ], [ʌ]", options: ["[i:], [u:]", "[e], [ɜ:]", "[æ], [ɑ:], [ɒ], [ʌ]", "[ɪ], [ʊ]"], explain: "Ochiq/pastki unlilarda og'iz keng ochiladi, til tubida yotadi.", cat: "theory" },
+            { id: 165, q: "In bread, ea is pronounced:", answer: "[e]", options: ["[i:]", "[e]", "[æ]", "[ɪ]"], explain: "'Bread' so'zida 'ea' harflari qisqa [e] tovushini beradi.", cat: "theory" },
+            { id: 166, q: "In eight, ei + gh is pronounced:", answer: "[eɪ]", options: ["[eɪ]", "[i:]", "[aɪ]", "[ɒ]"], explain: "'Eight' so'zida 'eigh' harflari [eɪ] diftongini beradi.", cat: "theory" },
+            { id: 167, q: "In door, oo + r is pronounced:", answer: "[ɔ:]", options: ["[u:]", "[ɔ:]", "[ʊ]", "[əʊ]"], explain: "'Door' so'zidagi 'oor' uzoq ochiq [ɔ:] unlisini beradi.", cat: "theory" },
+            { id: 168, q: "In book, oo + k is pronounced:", answer: "[ʊ]", options: ["[u:]", "[ʊ]", "[ɔ:]", "[ɒ]"], explain: "'Book' so'zidagi 'oo' harflari qisqa [ʊ] unlisini beradi.", cat: "theory" },
+            { id: 169, q: "In home, open syllable o gives:", answer: "[əʊ]", options: ["[ɒ]", "[əʊ]", "[ɔ:]", "[ʌ]"], explain: "Ochiq bo'g'indagi 'o' [əʊ] diftongini beradi.", cat: "theory" },
+            { id: 170, q: "In not, close syllable o gives:", answer: "[ɒ]", options: ["[əʊ]", "[ɒ]", "[ɔ:]", "[u:]"], explain: "Yopiq bo'g'indagi 'o' qisqa [ɒ] unlisini beradi.", cat: "theory" },
+            { id: 171, q: "In war, ar after w gives:", answer: "[ɔ:]", options: ["[ɑ:]", "[ɔ:]", "[æ]", "[ʌ]"], explain: "'War' so'zida 'w' dan keyin kelgan 'ar' [ɔ:] tovushini beradi.", cat: "theory" },
+            { id: 172, q: "In quarter, ar after qu gives:", answer: "[ɔ:]", options: ["[ɔ:]", "[ɑ:]", "[æ]", "[ɪ]"], explain: "'Quarter' so'zida 'qu' dan keyin kelgan 'ar' [ɔ:] unlisini beradi.", cat: "theory" },
+            { id: 173, q: "The word read (present) vs read (past) is an example of:", answer: "homographs", options: ["homophones", "homographs", "synonyms", "minimal pairs"], explain: "Yozilishi bir xil, lekin talaffuzi farqlanadigan so'zlar homographs (gomograflar) deyiladi.", cat: "theory" },
+            { id: 174, q: "The pair knew / new are:", answer: "homophones", options: ["homographs", "homophones", "antonyms", "affricates"], explain: "Talaffuzi butunlay bir xil, lekin yozilishi har xil bo'lgan so'zlar homophones (gomofonlar) deyiladi.", cat: "theory" },
+            { id: 175, q: "In listen, which letter is silent (as noted)?", answer: "t", options: ["s", "t", "e", "n"], explain: "'Listen' so'zida 't' harfi talaffuz etilmaydigan soqov (silent) harfdir.", cat: "theory" },
+            { id: 176, q: "In comb, which letter is silent (as noted)?", answer: "b", options: ["c", "o", "b", "m"], explain: "'Comb' so'zida 'b' harfi o'qilmaydi.", cat: "theory" },
+            { id: 177, q: "In fox, x represents:", answer: "[ks]", options: ["[g]", "[ks]", "[z]", "[ʃ]"], explain: "'Fox' so'zidagi 'x' harfi [ks] qo'shaloq undosh tovushlarini ifodalaydi.", cat: "theory" },
+            { id: 178, q: "Stress is divided into:", answer: "word and sentence stress", options: ["vowel stress only", "word and sentence stress", "nasal and oral stress", "primary and secondary only"], explain: "Urg'u asosan ikki guruhga: so'z urg'usi (word stress) va gap urg'usiga (sentence stress) bo'linadi.", cat: "theory" },
+            { id: 179, q: "A monophthong is:", answer: "pure single vowel", options: ["two vowels", "pure single vowel", "consonant + vowel", "three vowels"], explain: "Monoftong - talaffuz davomida sifati mutlaqo o'zgarmaydigan yakka unlidir.", cat: "theory" },
+            { id: 180, q: "A diphthong is:", answer: "two vowel elements in one syllable", options: ["two vowel elements in one syllable", "two consonants", "long vowel only", "nasal vowel"], explain: "Diftong - bitta bo'g'inda joylashgan ikki xil unli element birikmasidir.", cat: "theory" },
+            { id: 181, q: "A triphthong is:", answer: "three vowel sounds combined", options: ["three vowel sounds combined", "three consonant cluster", "vowel + stress mark", "silent letters"], explain: "Triftong - bitta bo'g'indagi uch xil unli elementlarning silliq va birgalikda aytilishidir.", cat: "theory" },
+            { id: 182, q: "Which is NOT listed as a phonetics branch?", answer: "syntactic", options: ["articulatory", "acoustic", "auditory", "syntactic"], explain: "Sintaktik fonetika mavjud emas. Fonetika bo'limlariga artikulyatsion, akustik va auditor kiradi.", cat: "theory" },
+            { id: 183, q: "Acoustic phonetics studies:", answer: "sound waves", options: ["sound waves", "writing", "grammar", "spelling"], explain: "Akustik fonetika nutq tovushlarining fizika nuqtayi nazaridan to'lqin tarqalishi xususiyatlarini o'rganadi.", cat: "theory" },
+            { id: 184, q: "Articulatory phonetics studies:", answer: "speech organ movements", options: ["brain only", "speech organ movements", "punctuation", "orthography"], explain: "Artikulyatsion fonetika tovush hosil qilishda qatnashadigan nutq a'zolarini o'rganadi.", cat: "theory" },
+            { id: 185, q: "Auditory phonetics studies:", answer: "ear reception", options: ["ear reception", "spelling rules", "phoneme inventory only", "word formation"], explain: "Auditor fonetika nutq tovushlarining quloq orqali qabul qilinishini tadqiq qiladi.", cat: "theory" },
+            { id: 186, q: "Perceptual phonetics studies:", answer: "brain perception", options: ["ear only", "brain perception", "teeth only", "vowels only"], explain: "Perseptual fonetika miya tomonidan eshitilgan tovushlarning qayta ishlanishi va tushunilishini o'rganadi.", cat: "theory" },
+            { id: 187, q: "“Bulk” means:", answer: "body of the tongue", options: ["lips", "body of the tongue", "vocal cords", "soft palate"], explain: "Fonetika terminologiyasida 'bulk' til tanasi (body of the tongue) ma'nosini beradi.", cat: "theory" },
+            { id: 188, q: "Front-retracted vowels involve:", answer: "front tongue slightly retracted", options: ["back tongue position", "front tongue slightly retracted", "glottal stop", "lip rounding only"], explain: "Til oldi-orqaga chekingan unlilarda til uchi milk orqasiga bir oz yaqinlashadi.", cat: "theory" },
+            { id: 189, q: "Back-advanced vowels involve:", answer: "tongue back-advanced position", options: ["tongue back-advanced position", "tongue tip raised to teeth", "alveolar closure", "nasal airflow"], explain: "Til orqa-oldinga siljigan unlilarda tilning orqa qismi o'rta tanglay tomon siljiydi.", cat: "theory" },
+            { id: 190, q: "Which is a plosive set?", answer: "[p] [b] [t] [d] [k] [g]", options: ["[f] [v] [θ] [ð]", "[p] [b] [t] [d] [k] [g]", "[m] [n] [ŋ]", "[l] [r] [j]"], explain: "Plosives (portlovchi undoshlar) havo oqimining birdaniga portlab chiqishidan hosil bo'ladi.", cat: "theory" },
+            { id: 191, q: "Which is a fricative set?", answer: "[f] [v] [θ] [ð] [s] [z] [ʃ] [ʒ] [h]", options: ["[p] [b] [t] [d]", "[f] [v] [θ] [ð] [s] [z] [ʃ] [ʒ] [h]", "[m] [n] [ŋ]", "[tʃ] [dʒ]"], explain: "Fricatives (tirqishli/sirg'aluvchi) undoshlar havo oqimining tor tirqishdan o'tishi natijasida shovqin bilan hosil bo'ladi.", cat: "theory" },
+            { id: 192, q: "Which is a nasal set?", answer: "[m] [n] [ŋ]", options: ["[m] [n] [ŋ]", "[p] [t] [k]", "[f] [s] [ʃ]", "[l] [r] [j]"], explain: "Nasal (burun) undoshlarida havo faqat burun bo'shlig'i orqali o'tib ketadi.", cat: "theory" },
+            { id: 193, q: "Which is a affricates set?", answer: "[tʃ] [dʒ]", options: ["[f] [v]", "[tʃ] [dʒ]", ["[θ] [ð]"], "[m] [n]"], explain: "Affrikatalar (qorishiq undoshlar) portlash bilan boshlanib sirg'alish bilan tugaydi.", cat: "theory" },
+            { id: 194, q: "Which consonant is lateral sonorant?", answer: "[l]", options: ["[l]", "[r]", "[j]", "[w]"], explain: "[l] - yon sonorant (lateral) hisoblanadi (havo tilning yon chetlaridan o'tadi).", cat: "theory" },
+            { id: 195, q: "Which consonant is cacuminal?", answer: "[r]", options: ["[l]", "[r]", "[n]", "[m]"], explain: "[r] undoshi til uchining milk orqasiga qarab bukilishi (cacuminal) bilan aytiladi.", cat: "theory" },
+            { id: 196, q: "Which consonant is post-alveolar?", answer: "[r]", options: ["[t]", "[d]", "[r]", "[θ]"], explain: "[r] - til uchi milk orqasida (post-alveolar) harakatlanadigan undoshdir.", cat: "theory" },
+            { id: 197, q: "Which are alveolar (as listed)?", answer: "[t] [d] [n] [l] [s] [z]", options: ["[θ] [ð]", "[t] [d] [n] [l] [s] [z]", "[k] [g] [ŋ]", "[ʃ] [ʒ]"], explain: "[t, d, n, l, s, z] milk (alveolar) undoshlar hisoblanadi.", cat: "reading_rules" },
+            { id: 198, q: "Which are dental (as listed)?", answer: "[θ] [ð]", options: ["[s] [z]", "[θ] [ð]", "[k] [g]", "[p] [b]"], explain: "[θ] va [ð] - darslikda ko'rsatilganidek dental (tish) undoshlaridir.", cat: "reading_rules" },
+            { id: 199, q: "Which are bilabial (as listed)?", answer: "[p] [b] [m] [w]", options: ["[p] [b] [m] [w]", "[f] [v]", "[t] [d]", "[θ] [ð]"], explain: "[p, b, m, w] - darslikda ko'rsatilganidek bilabial (qo'shlab) undoshlaridir.", cat: "reading_rules" },
+            { id: 200, q: "Which are labio-dental (as listed)?", answer: "[f] [v]", options: ["[p] [b]", "[f] [v]", "[t] [d]", "[k] [g]"], explain: "[f] va [v] - darslikda ko'rsatilganidek lab-tish undoshlaridir.", cat: "reading_rules" },
+            { id: 201, q: "Which are palato-alveolar (as listed)?", answer: "[ʃ] [ʒ] [tʃ] [dʒ]", options: ["[t] [d]", "[ʃ] [ʒ] [tʃ] [dʒ]", "[θ] [ð]", "[m] [n]"], explain: "Milk-tanglay (palato-alveolar) undoshlariga [ʃ], [ʒ], [tʃ] va [dʒ] kiradi.", cat: "reading_rules" },
+            { id: 202, q: "[w] is classified as:", answer: "bilabial sonorant", options: ["bilabial sonorant", "dental fricative", "plosive", "affricate"], explain: "[w] undoshi qo'shlab (bilabial) sirg'aluvchi sonorant deb tasniflanadi.", cat: "reading_rules" },
+            { id: 203, q: "[j] is classified as:", answer: "mediolingual sonorant", options: ["mediolingual sonorant", "glottal fricative", "velar plosive", "dental fricative"], explain: "[j] unlisi til o'rta (mediolingual) sonorantidir.", cat: "reading_rules" },
+            { id: 204, q: "Which is a short vowel from the list?", answer: "[e]", options: ["[i:]", "[u:]", "[e]", "[ɔ:]"], explain: "[e] unlisi qisqa va asab-muskul tarangligisiz aytiladigan monoftongdir.", cat: "reading_rules" },
+            { id: 205, q: "Which is a long vowel from the list?", answer: "[ɜ:]", options: ["[ɪ]", "[æ]", "[ɜ:]", "[ʌ]"], explain: "[ɜ:] unlisi uzoq monoftong hisoblanadi (M: girl).", cat: "reading_rules" },
+            { id: 206, q: "Which is a diphthongoid mentioned?", answer: "[i:]", options: ["[e]", "[i:]", "[ɪ]", "[æ]"], explain: "[i:] unlisi diftongoid hisoblanadi (boshlanishi biroz farqlanadi).", cat: "reading_rules" },
+            { id: 207, q: "Diphthongoids mentioned are:", answer: "[i:] and [u:]", options: ["[eɪ] and [aɪ]", "[i:] and [u:]", "[ɜ:] and [ə]", "[ʊ] and [ɪ]"], explain: "Ingliz tilida [i:] va [u:] unlilari diftongoidlar sirasiga kiradi.", cat: "reading_rules" },
+            { id: 208, q: "“Words pronounced the same but spelled differently” are:", answer: "homophones", options: ["homographs", "homophones", "allophones", "phones"], explain: "Yozilishi boshqa-boshqa, lekin aytilishi bir xil so'zlar homophones (gomofonlar) deyiladi.", cat: "reading_rules" },
+            { id: 209, q: "“Same spelling but different pronunciations” are:", answer: "homographs", options: ["homographs", "homophones", "diphthongs", "vowels"], explain: "Yozilishi bir xil, lekin talaffuzi har xil bo'lgan so'zlar homographs (gomograflar) deyiladi.", cat: "reading_rules" },
+            { id: 210, q: "A phoneme is:", answer: "smallest unit distinguishing words", options: ["smallest unit distinguishing words", "written symbol", "sentence melody", "silent letter"], explain: "Fonema so'z ma'nolarini ajratuvchi eng kichik birlikdir.", cat: "reading_rules" },
+            { id: 211, q: "A phone is:", answer: "smallest meaningless speech unit", options: ["smallest meaningless speech unit", "meaning unit", "word stress", "vowel length"], explain: "Fona (phone) jismoniy tovush sifatida ma'no bildirmaydigan eng kichik birlikdir.", cat: "reading_rules" },
+            { id: 212, q: "Letters are:", answer: "printed symbols representing sounds in writing", options: ["sounds", "printed symbols representing sounds in writing", "intonation marks", "phonemes only"], explain: "Harflar - yozuvda tovushlarni ifodalovchi bosma ramzlardir.", cat: "reading_rules" },
+            { id: 213, q: "Which is TRUE?", answer: "letters represent spoken words in writing", options: ["Speech is impossible without letters", "letters represent spoken words in writing", "vowels are voiceless", "consonants have no obstruction"], explain: "Harflarning asosiy vazifasi - yozma shaklda og'zaki nutq tovushlarini ko'rsatib berishdir.", cat: "reading_rules" },
+            { id: 214, q: "Which is TRUE about consonants?", answer: "they have obstruction to air stream", options: ["they have no obstruction", "they have obstruction to air stream", "they are always voiced", "they are only diphthongs"], explain: "Undosh tovushlar talaffuzida havo yo'lida turli xil to'siqlar hosil bo'ladi.", cat: "reading_rules" },
+            { id: 215, q: "Which is TRUE about vowels?", answer: "no obstruction to air stream", options: ["always voiceless", "no obstruction to air stream", "always nasal", "always consonants"], explain: "Unli tovushlar talaffuz etilganda havo oqimi hech qanday to'siqsiz chiqib ketadi.", cat: "reading_rules" },
+            { id: 216, q: "Which is TRUE about nasal consonants?", answer: "[m] [n] [ŋ]", options: ["[m] [n] [ŋ]", "[p] [t] [k]", "[f] [v] [s]", "[tʃ] [dʒ]"], explain: "Ingliz tilidagi uchta burun undoshlari [m], [n] va [ŋ] hisoblanadi.", cat: "reading_rules" },
+            { id: 217, q: "Word stress is part of:", answer: "suprasegmentals", options: ["vowels", "suprasegmentals", "letters", "phonemes only"], explain: "So'z urg'usi suprasegmental fonetika bo'limiga mansubdir.", cat: "reading_rules" },
+            { id: 218, q: "Sentence stress is part of:", answer: "suprasegmentals", options: ["suprasegmentals", "consonants", "diphthongs", "spelling"], explain: "Gap urg'usi gap ma'nosini belgilaydigan suprasegmental xususiyatdir.", cat: "reading_rules" },
+            { id: 219, q: "Which is NOT a suprasegmental feature?", answer: "spelling", options: ["stress", "intonation", "vowel length", "spelling"], explain: "Imlo (spelling) jismoniy tovush suprasegmental tizimiga kirmaydi.", cat: "reading_rules" },
+            { id: 220, q: "A monophthong is:", answer: "pure vowel", options: ["changing vowel", "pure vowel", "consonant cluster", "nasal consonant"], explain: "Monoftong - talaffuzi davomida siljimaydigan sof unli tovushdir.", cat: "reading_rules" },
+            { id: 221, q: "The number of diphthongs listed is:", answer: "8", options: ["6", "8", "10", "12"], explain: "Ingliz tilida 8 ta diftong mavjudligi darslikda tasdiqlangan.", cat: "reading_rules" },
+            { id: 222, q: "The number of monophthongs listed is:", answer: "12", options: ["8", "10", "12", "14"], explain: "Ingliz tili unli tizimida 12 ta monoftong tasniflangan.", cat: "reading_rules" },
+            { id: 223, q: "The nucleus in a diphthong is:", answer: "prominent element", options: ["weak element", "prominent element", "voiceless element", "nasal element"], explain: "Diftong yadrosi (nucleus) uning eng eshitiladigan, cho'ziq va kuchli qismidir.", cat: "reading_rules" },
+            { id: 224, q: "The glide in a diphthong is:", answer: "weak element", options: ["prominent element", "weak element", "long vowel", "stress mark"], explain: "Diftong siljishi (glide) uning ikkinchi va kuchsiz eshitiladigan elementidir.", cat: "reading_rules" },
+            { id: 225, q: "Which is a diphthong?", answer: "[eɪ]", options: ["[e]", "[eɪ]", "[ɜ:]", "[ʌ]"], explain: "[eɪ] unlisi ikki unli element birikmasidan iborat diftongdir.", cat: "reading_rules" },
+            { id: 226, q: "Which is a monophthong?", answer: "[e]", options: ["[aɪ]", "[ɔ|]", "[e]", "[aʊ]"], explain: "[e] unlisi bitta sof elementdan tashkil topgan monoftongdir.", cat: "reading_rules" },
+            { id: 227, q: "Which is a triphthong example mentioned?", answer: "[aʊə]", options: ["[aʊə]", "[u:]", "[ɪ]", "[e]"], explain: "[aʊə] - uch xil unli elementidan tashkil topgan triftong tovushidir.", cat: "reading_rules" },
+            { id: 228, q: "The classification principle “lip position” gives:", answer: "rounded / unrounded", options: ["tense / lax", "rounded / unrounded", "voiced / voiceless", "oral / nasal"], explain: "Lablar holatiga ko'ra unlilar lablangan (rounded) va lablanmagan (unrounded) turlarga bo'linadi.", cat: "reading_rules" },
+            { id: 229, q: "The classification principle “length” gives:", answer: "long / short", options: ["long / short", "rounded / unrounded", "nasal / oral", "fortis / lenis"], explain: "Uzunlikka ko'ra unlilar uzoq (long) va qisqa (short) turlarga bo'linadi.", cat: "reading_rules" },
+            { id: 230, q: "Which vowel is long?", answer: "[ɑ:]", options: ["[ɪ]", "[e]", "[ɑ:]", "[æ]"], explain: "[ɑ:] unlisi orqa qator uzoq (cho'ziq) unli tovushidir.", cat: "reading_rules" },
+            { id: 231, q: "Which vowel is short?", answer: "[ʊ]", options: ["[u:]", "[ɔ:]", "[ʊ]", "[ɜ:]"], explain: "[ʊ] unlisi qisqa lablangan monoftongdir (M: book).", cat: "reading_rules" },
+            { id: 232, q: "Which is rounded?", answer: "[u:]", options: ["[i:]", "[e]", "[u:]", "[æ]"], explain: "[u:] unlisini aytganda lablar oldinga cho'zilib yumaloqlashadi.", cat: "reading_rules" },
+            { id: 233, q: "Which is unrounded?", answer: "[e]", options: ["[ɔ:]", "[u:]", "[ɒ]", "[e]"], explain: "[e] unlisi talaffuzida lablar chetga cho'zilib, yumaloqlashmaydi.", cat: "reading_rules" },
+            { id: 234, q: "Which is front?", answer: "[i:]", options: ["[i:]", "[u:]", "[ɒ]", "[ɔ:]"], explain: "[i:] - til oldi uzoq unli tovushidir.", cat: "reading_rules" },
+            { id: 235, q: "Which is back?", answer: "[u:]", options: ["[e]", "[ɪ]", "[u:]", "[æ]"], explain: "[u:] - til orqa uzoq lablangan unli tovushidir.", cat: "reading_rules" },
+            { id: 236, q: "Consonants are classified by:", answer: "all of these", options: ["type of obstruction", "place / active organ", "vocal cords / force", "all of these"], explain: "Undoshlar to'siq turi, hosil bo'lish o'rni va un paychalari ishtirokiga ko'ra tizimli tasniflanadi.", cat: "reading_rules" },
+            { id: 237, q: "[p] is:", answer: "bilabial", options: ["bilabial", "labio-dental", "dental", "post-alveolar"], explain: "[p] - lab-lab (qo'shlab) portlovchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 238, q: "[ʃ] is:", answer: "palato-alveolar", options: ["palato-alveolar", "dental", "velar", "bilabial"], explain: "[ʃ] - milk-tanglay (palato-alveolar) sirg'aluvchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 239, q: "[h] is produced in:", answer: "glottis", options: ["mouth cavity", "glottis", "alveolar ridge", "hard palate"], explain: "[h] - bo'g'iz (glottis) tirqishi ichida hosil qilinadigan undoshdir.", cat: "reading_rules" },
+            { id: 240, q: "Which is voiced?", answer: "[z]", options: ["[s]", "[f]", "[z]", "[θ]"], explain: "[z] - jarangli alveolar sirg'aluvchi undoshdir.", cat: "reading_rules" },
+            { id: 241, q: "Which is voiceless?", answer: "[t]", options: ["[v]", "[ð]", "[b]", "[t]"], explain: "[t] - alveolar portlovchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 242, q: "Which is both voiced and nasal?", answer: "[m]", options: ["[m]", "[s]", "[tʃ]", "[h]"], explain: "[m] undoshi ham jarangli, ham burun (nasal) undoshidir.", cat: "reading_rules" },
+            { id: 243, q: "Which is voiceless fricative?", answer: "[θ]", options: ["[v]", "[ʒ]", "[θ]", "[z]"], explain: "[θ] - tishlararo (dental) sirg'aluvchi jarangsiz undoshdir.", cat: "reading_rules" },
+            { id: 244, q: "Which is voiced fricative?", answer: "[ð]", options: ["[f]", "[ð]", "[θ]", "[ʃ]"], explain: "[ð] - tishlararo (dental) sirg'aluvchi jarangli undoshdir (M: this).", cat: "reading_rules" },
+            { id: 245, q: "“Homophones” refer to:", answer: "same pronunciation, different spelling", options: ["same spelling, different pronunciation", "same pronunciation, different spelling", "same meaning", "same stress"], explain: "Homofonlar - talaffuzi bir xil, ammo yozilishi va ma'nosi har xil so'zlardir.", cat: "reading_rules" },
+            { id: 246, q: "“Homographs” refer to:", answer: "same spelling, different pronunciation", options: ["same pronunciation, different spelling", "same spelling, different pronunciation", "same vowel length", "same intonation"], explain: "Gomograflar - yozilishi mutlaqo bir xil, lekin talaffuzi har xil so'zlar.", cat: "reading_rules" },
+            { id: 247, q: "Which pair is homophones?", answer: "knew / new", options: ["knew / new", "read / read", "record / record", "car / care"], explain: "'Knew' [nju:] va 'new' [nju:] - homofonlarning eng klassik namunasidir.", cat: "reading_rules" },
+            { id: 248, q: "Which pair is homographs?", answer: "read (present) / read (past)", options: ["knew / new", "right / write", "read (present) / read (past)", "two / too"], explain: "'Read' so'zining hozirgi va o'tgan zamondagi shakli yozilishi bir xil bo'lsa-da, talaffuzi [ri:d] va [red] kabi farqlanadi.", cat: "reading_rules" },
+            { id: 249, q: "A “letter” is:", answer: "printed symbol of alphabet", options: ["a phoneme", "printed symbol of alphabet", "a stress mark", "a vowel"], explain: "Harf (letter) - yozuvda tovushlarni vizual ifodalash uchun bosilgan alifbo belgisidir.", cat: "reading_rules" },
+            { id: 250, q: "English has 26 letters but about how many phonemes?", answer: "44", options: ["26", "30", "44", "52"], explain: "Ingliz tili alifbosida 26 ta harf bo'lsa-da, u yozuvda 44 ta fonemani ifodalashga xizmat qiladi.", cat: "reading_rules" },
+            { id: 251, q: "Suprasegmentals influence:", answer: "melody / force patterns over speech", options: ["only spelling", "melody / force patterns over speech", "only writing", "only phoneme count"], explain: "Suprasegmental birliklar (urg'u, ohang) nutqning umumiy intonatsion va dinamik tuzilishini belgilaydi.", cat: "reading_rules" },
+            { id: 252, q: "Which is NOT an organ of speech listed?", answer: "elbow", options: ["tongue", "larynx", "pharynx", "elbow"], explain: "Tirsak (elbow) nutq apparati a'zolariga mutlaqo kirmaydi.", cat: "reading_rules" },
+            { id: 253, q: "The “roof of mouth” includes:", answer: "all of these", options: ["uvula", "hard palate", "alveolar ridge", "all of these"], explain: "Yumshoq tanglay, milk va qattiq tanglay og'iz bo'shlig'i yuqori qismini tashkil qiladi.", cat: "reading_rules" },
+            { id: 254, q: "The glottis is connected with:", answer: "larynx area", options: ["alveolar ridge", "larynx area", "lips", "teeth only"], explain: "Glottis un paychalari joylashgan hiqildoq (larynx) bo'shlig'i bilan bevosita bog'liqdir.", cat: "reading_rules" },
+            { id: 255, q: "Which modal verb is most commonly used for logical deduction in the present?", answer: "Must", options: ["Can", "May", "Must", "Could"], explain: "Hozirgi zamonda mantiqiy ishonchni ifodalash uchun 'Must' modal fe'li ishlatiladi (M: It must be true).", cat: "grammar" },
+            { id: 256, q: "\"She can't be serious.\" expresses:", answer: "Logical impossibility", options: ["Lack of ability", "Permission", "Logical impossibility", "Advice"], explain: "Ushbu gapda 'can't' hozirgi zamondagi mantiqiy imkonsizlikni (impossibly) ifodalaydi.", cat: "grammar" },
+            { id: 257, q: "Which sentence expresses criticism of a past action?", answer: "You should have studied harder.", options: ["You should study harder.", "You should have studied harder.", "You must study harder.", "You can study harder."], explain: "O'tmishdagi harakatga nisbatan afsus yoki tanqid bildirish uchun 'should have + V3' ishlatiladi.", cat: "grammar" },
+            { id: 258, q: "\"By now they _____ arrived.\"", answer: "Must have", options: ["May", "Can", "Must have", "Should"], options_shuffled: true, explain: "Hozirga kelib u yetib kelgan bo'lishi kerak degan mantiqiy ishonch uchun 'must have' ishlatiladi.", cat: "grammar" },
+            { id: 259, q: "Which sentence expresses a strong recommendation?", answer: "You ought to visit the museum.", options: ["You may visit the museum.", "You ought to visit the museum.", "You can visit the museum.", "You might visit the museum."], explain: "'Ought to' modal fe'li rasmiyroq shaklda kuchli maslahat yoki tavsiyani ifodalaydi.", cat: "grammar" },
+            { id: 260, q: "\"That will be the postman.\" Here \"will\" expresses:", answer: "Assumption or deduction", options: ["Future time", "Habit", "Assumption or deduction", "Permission"], explain: "Bu gapda 'will' kelajak zamonni emas, balki mantiqiy taxmin va xulosani (assumption) anglatadi.", cat: "grammar" },
+            { id: 261, q: "Which modal is most suitable for a formal request?", answer: "Could", options: ["Must", "Could", "Shall", "Need"], explain: "Rasmiy va xushmuomala iltimoslar uchun 'Could' modal fe'li eng ma'qul hisoblanadi (M: Could you help me?).", cat: "grammar" },
+            { id: 262, q: "\"You needn't have bought any bread.\" means:", answer: "Buying bread was unnecessary, but it happened.", options: ["Buying bread was necessary.", "Buying bread was unnecessary, but it happened.", "Bread was not bought.", "Buying bread is forbidden."], explain: "'Needn't have + V3' o'tmishda keraksiz bo'lgan harakatning baribir bajarilganligini ifodalaydi.", cat: "grammar" },
+            { id: 263, q: "Which sentence expresses obligation imposed by the speaker?", answer: "I must leave now.", options: ["I have to leave now.", "I must leave now.", "I can leave now.", "I may leave now."], explain: "So'zlovchining o'zi tomonidan yuklatilgan majburiyat uchun 'must' modal fe'li ishlatiladi.", cat: "grammar" },
+            { id: 264, q: "Which modal verb can express both possibility and permission?", answer: "May", options: ["Must", "Should", "May", "Ought to"], explain: "'May' modal fe'li ham ruxsat (permission), ham ehtimollikni (possibility) birdek ifodalaydi.", cat: "grammar" },
+            { id: 265, q: "Which passive sentence is grammatically correct?", answer: "The report has been completed.", options: ["The report has completed.", "The report has been complete.", "The report has been completed.", "The report completed."], explain: "Hozirgi tugallangan majhul nisbat (Present Perfect Passive) formulasi: has been + V3.", cat: "grammar" },
+            { id: 266, q: "\"The meeting is being postponed.\" is:", answer: "Present continuous passive", options: ["Present simple passive", "Past passive", "Present continuous passive", "Present perfect passive"], explain: "Hozirgi davomli majhul nisbat (Present Continuous Passive) formulasi: is being + V3.", cat: "grammar" },
+            { id: 267, q: "Which sentence contains a passive infinitive?", answer: "The house is expected to be sold.", options: ["The house was sold.", "The house is expected to be sold.", "The house sells quickly.", "The house selling quickly."], explain: "'to be sold' birikmasi majhul nisbatdagi infinitiv (passive infinitive) hisoblanadi.", cat: "grammar" },
+            { id: 268, q: "Which sentence contains a passive gerund?", answer: "I dislike being interrupted.", options: ["The car was repaired.", "I dislike being interrupted.", "The car repaired quickly.", "The car repairs easily."], explain: "'being interrupted' birikmasi majhul nisbatdagi gerundiy (passive gerund) hisoblanadi.", cat: "grammar" },
+            { id: 269, q: "Which sentence illustrates the causative passive?", answer: "I had my car repaired.", options: ["The window was broken.", "I had my car repaired.", "The car repaired itself.", "Someone repaired the car."], explain: "Ish-harakatni boshqa kishi yordamida bajartirish 'causative passive' (have + object + V3) orqali beriladi.", cat: "grammar" },
+            { id: 270, q: "\"It is thought that the economy will improve.\" is:", answer: "Impersonal passive", options: ["Personal passive", "Impersonal passive", "Active reporting", "Causative structure"], explain: "'It is thought that...' tuzilishi shaxssiz majhul nisbat (impersonal passive) deb ataladi.", cat: "grammar" },
+            { id: 271, q: "\"He is believed to have stolen the money.\" contains:", answer: "Advanced personal passive", options: ["Future passive", "Advanced personal passive", "Present simple passive", "Modal passive"], explain: "Shaxsiy mukammal majhul nisbat (Advanced personal passive) murakkab gaplarda qo'llaniladi.", cat: "grammar" },
+            { id: 272, q: "Which is a stylistic advantage of passive voice in academic writing?", answer: "Greater objectivity", options: ["Greater informality", "Greater objectivity", "More emotional language", "Shorter words"], explain: "Akademik yozuvda majhul nisbat so'zlovchining shaxsiy his-tuyg'ularidan xoli xolislikni (objectivity) ta'minlaydi.", cat: "grammar" },
+            { id: 273, q: "The passive is often preferred when:", answer: "The agent is unknown or irrelevant.", options: ["The agent is important.", "The agent is unknown or irrelevant.", "The action is impossible.", "The sentence is informal."], explain: "Ish-harakatni kim bajarganligi noma'lum yoki ahamiyatsiz bo'lganda majhul nisbat qo'llaniladi.", cat: "grammar" },
+            { id: 274, q: "Which sentence is NOT passive?", answer: "The work completed yesterday.", options: ["The work was completed.", "The work is being completed.", "The work completed yesterday.", "The work has been completed."], explain: "'The work completed' o'tgan oddiy zamon faol nisbatidir (active) va ma'nan mantiqsiz.", cat: "grammar" },
+            { id: 275, q: "An adjective primarily modifies:", answer: "Nouns", options: ["Verbs", "Nouns", "Adverbs", "Clauses"], explain: "Sifat (adjective) har doim otlarni (nouns) aniqlab, ularning belgisini ko'rsatadi.", cat: "grammar" },
+            { id: 276, q: "An adverb primarily modifies:", answer: "Verbs, adjectives, or other adverbs", options: ["Only nouns", "Verbs, adjectives, or other adverbs", "Articles", "Pronouns"], explain: "Ravish (adverb) fe'l, sifat yoki boshqa bir ravishni aniqlab keladi.", cat: "grammar" },
+            { id: 277, q: "Which word is an adjective?", answer: "Beautiful", options: ["Quickly", "Carefully", "Beautiful", "Slowly"], explain: "'Beautiful' (chiroyli) - belgi bildiruvchi sifat so'z turkumidir.", cat: "grammar" },
+            { id: 278, q: "Which word is an adverb?", answer: "Happily", options: ["Happy", "Careful", "Happily", "Beauty"], explain: "'Happily' (baxtli tarzda) - harakat usulini bildiruvchi ravishdir.", cat: "grammar" },
+            { id: 279, q: "Which sentence uses an adjective correctly?", answer: "She is beautiful.", options: ["She sings beautiful.", "She is beautiful.", "She is beautifully.", "She sings beauty."], explain: "Sifat kishilik fe'llaridan (M: is/be) keyin otga tegishli bo'lib to'g'ri ishlatiladi.", cat: "grammar" },
+            { id: 280, q: "Which sentence uses an adverb correctly?", answer: "He drives carefully.", options: ["He drives careful.", "He drives carefully.", "He careful drives.", "He is carefully driver."], explain: "Ravish fe'ldan keyin kelib uning harakat holatini aniqlaydi (M: He drives carefully).", cat: "grammar" },
+            { id: 281, q: "The comparative form of “good” is:", answer: "Better", options: ["Gooder", "More good", "Better", "Best"], explain: "'Good' sifatining qiyosiy darajasi noto'g'ri turlanish qoidasiga ko'ra 'better' bo'ladi.", cat: "grammar" },
+            { id: 282, q: "The superlative form of “good” is:", answer: "Best", options: ["Better", "Goodest", "Best", "Most good"], explain: "'Good' sifatining orttirma darajasi noto'g'ri turlanishga ko'ra 'best' bo'ladi.", cat: "grammar" },
+            { id: 283, q: "Which adjective has an irregular superlative?", answer: "Bad → Worst", options: ["Small", "Tall", "Bad → Worst", "Young"], explain: "'Bad' sifati orttirma darajada butunlay o'zgarib 'worst' bo'ladi.", cat: "grammar" },
+            { id: 284, q: "\"The less you worry, the happier you are.\" is an example of:", answer: "Correlative comparison", options: ["Positive comparison", "Superlative comparison", "Correlative comparison", "Absolute comparison"], explain: "'The more / the less' tuzilishlari o'zaro mutanosib qiyoslash (correlative comparison) deb ataladi.", cat: "grammar" },
+            { id: 285, q: "Which sentence correctly uses a superlative?", answer: "She is the smartest student.", options: ["She is smartest student.", "She is most smartest student.", "She is the smartest student.", "She is smartester student."], explain: "Orttirma darajadagi sifatlar oldidan har doim 'the' aniq artikli qo'yiladi.", cat: "grammar" },
+            { id: 286, q: "\"Farther\" and \"further\" are comparative forms of:", answer: "Far", options: ["Few", "Far", "Fair", "Firm"], explain: "'Far' (uzoq) sifatining qiyosiy darajalari 'farther' (masofa) va 'further' (qo'shimcha) hisoblanadi.", cat: "grammar" },
+            { id: 287, q: "Articles belong to which word class?", answer: "Determiners", options: ["Pronouns", "Adjectives", "Determiners", "Prepositions"], explain: "Artikllar ingliz tilida aniqlovchi (determiners) turkumiga mansub.", cat: "grammar" },
+            { id: 288, q: "Which article is used before a vowel sound?", answer: "An", options: ["The", "An", "This", "That"], explain: "Unli tovush bilan boshlanadigan so'zlar oldidan 'an' noaniq artikli qo'yiladi.", cat: "grammar" },
+            { id: 289, q: "\"_____ honest person always tells the truth.\"", answer: "An", options: ["A", "An", "The", "No article"], explain: "'Honest' so'zi unli [ɒ] tovushi bilan boshlangani uchun 'an' artikli ishlatiladi.", cat: "grammar" },
+            { id: 290, q: "Which sentence uses the definite article correctly?", answer: "The sun rises in the east.", options: ["I bought the book yesterday. (first mention)", "The sun rises in the east.", "I need the pen. (any pen)", "She wants the job. (first mention, unspecified)"], explain: "Tabiatdagi yagona ob'ektlar (M: sun, moon, east) oldidan har doim 'the' aniq artikli qo'yiladi.", cat: "grammar" },
+            { id: 291, q: "Which noun usually takes no article when speaking generally?", answer: "Music", options: ["The happiness", "A music", "Music", "An information"], explain: "Umumiy ma'noda ishlatiladigan mavhum va sanalmaydigan otlar oldidan artikl qo'yilmaydi.", cat: "grammar" },
+            { id: 292, q: "Which demonstrative refers to something close in space and time?", answer: "This", options: ["That", "Those", "This", "Their"], explain: "Yaqindagi bitta ob'ektni ko'rsatish uchun ko'rsatish olmoshi 'This' ishlatiladi.", cat: "grammar" },
+            { id: 293, q: "Which demonstrative refers to a singular object far from the speaker?", answer: "That", options: ["This", "These", "That", "Those"], explain: "Uzoqdagi bitta ob'ektni ko'rsatish uchun 'That' olmoshi qo'llaniladi.", cat: "grammar" },
+            { id: 294, q: "Which sentence contains a possessive determiner?", answer: "My car is new.", options: ["This is mine.", "My car is new.", "The car is mine.", "Theirs is red."], explain: "'My' so'zi otdan oldin kelgan egalik aniqlovchisi (possessive determiner) hisoblanadi.", cat: "grammar" },
+            { id: 295, q: "Which word is NOT a possessive determiner?", answer: "Hers", options: ["My", "Her", "Their", "Hers"], explain: "'Hers' - egalik olmoshi (possessive pronoun) bo'lib, otdan oldin kela olmaydi.", cat: "grammar" },
+            { id: 296, q: "Which possessive determiner agrees with \"it\"?", answer: "Its", options: ["His", "Her", "Its", "Their"], explain: "Jonsiz narsalar 'it' uchun egalik aniqlovchisi 'its' hisoblanadi.", cat: "grammar" },
+            { id: 297, q: "Choose the correct sentence.", answer: "These books are expensive.", options: ["This books are expensive.", "These books are expensive.", "These book are expensive.", "This book are expensive."], explain: "Ko'plikdagi otlar (books) oldidan ko'rsatish olmoshining ko'plik shakli 'these' ishlatiladi.", cat: "grammar" },
+            { id: 298, q: "Choose the correct sentence.", answer: "Those students are clever.", options: ["That students are clever.", "Those students are clever.", "That student are clever.", "Those student is clever."], explain: "Uzoqdagi ko'plikdagi otlarni ko'rsatish uchun 'those' olmoshi ishlatiladi.", cat: "grammar" },
+            { id: 299, q: "Which sentence uses articles correctly?", answer: "She is the best student.", options: ["She is a best student.", "She is the best student.", "She is best student.", "She is an best student."], explain: "Sifatning orttirma darajasi (best) oldidan 'the' artikli qo'yilishi shart.", cat: "grammar" },
+            { id: 300, q: "Which sentence contains both a demonstrative and an article?", answer: "That is the house I told you about.", options: ["My house is large.", "That is the house I told you about.", "Their house is large.", "Mine is larger."], explain: "'That' ko'rsatish olmoshi va 'the' aniq artikli birgalikda ushbu gapda qatnashgan.", cat: "grammar" },
+            { id: 301, q: "Which sentence is grammatically correct?", answer: "I have some information.", options: ["I have a information.", "I have some information.", "I have an information.", "I have informations."], explain: "Sanalmaydigan 'information' oti oldidan 'some' ishlatiladi va u ko'plik qo'shimchasini olmaydi.", cat: "grammar" },
+            { id: 302, q: "Which sentence uses possessive determiners correctly?", answer: "She forgot her keys.", options: ["She forgot his keys.", "She forgot her keys.", "She forgot their keys.", "She forgot its keys."], explain: "Ayol jinsi (she) uchun egalik aniqlovchisi 'her' bo'ladi.", cat: "grammar" },
+            { id: 303, q: "Which sentence contains an impersonal passive?", answer: "It is thought that he is honest.", options: ["People think he is honest.", "It is thought that he is honest.", "They think he is honest.", "He thinks he is honest."], explain: "'It is thought that...' shaxssiz majhul nisbat tuzilishidir.", cat: "grammar" },
+            { id: 304, q: "Which sentence contains a modal passive?", answer: "The room must be cleaned.", options: ["The room cleaned yesterday.", "The room must be cleaned.", "The room has cleaned.", "The room cleaning now."], explain: "Modal fe'llardan keyingi majhul nisbat 'must be + V3' shaklida beriladi.", cat: "grammar" },
+            { id: 305, q: "Which sentence best demonstrates formal academic style?", answer: "It is generally accepted that the results are important.", options: ["They say the results are important.", "It is generally accepted that the results are important.", "People say the results are important.", "Everyone says the results are important."], explain: "Akademik yozuv uslubida shaxssiz ob'ektivlikni ifodalash uchun 'It is generally accepted...' iborasi qo'llaniladi.", cat: "grammar" },
+            { id: 306, q: "Which sentence is correct?", answer: "This design is unique.", options: ["This is the most unique design.", "This design is unique.", "This is uniquest design.", "This is more unique design."], explain: "'Unique' (betakror) sifati mutloq ma'no anglatgani uchun u qiyosiy yoki orttirma darajada turlanmaydi.", cat: "grammar" }
+        ];
+
+        // Global Application States
+        let shuffledQuestions = [];
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let quizMode = 'study'; // 'study' or 'exam'
+        let examTimerInterval = null;
+        let examSecondsLeft = 3600; // 60 minutes
+        let examAnswers = {}; // { qId: selectedOption }
+        let studyResults = {}; // { qId: { correct: boolean, selectedOption: string } }
+        let bookmarkedQuestionIds = [];
+
+        // Safe LocalStorage Retrieval to prevent crashes in sandboxed iframes
+        try {
+            bookmarkedQuestionIds = JSON.parse(localStorage.getItem('bookmarked_uz_questions_306') || '[]');
+        } catch (e) {
+            bookmarkedQuestionIds = [];
+        }
+
+        // Shuffling array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Initialize Options to be random per question (Option Scrambling)
+        function initializeQuestions() {
+            shuffledQuestions = rawQuestionsData.map(q => {
+                const shuffledOpts = shuffleArray([...q.options]);
+                return {
+                    ...q,
+                    options: shuffledOpts
+                };
+            });
+        }
+
+        function loadStateFromLocalStorage() {
+            try {
+                const savedStudyResults = localStorage.getItem('uz_study_results_306');
+                if (savedStudyResults) {
+                    studyResults = JSON.parse(savedStudyResults);
+                }
+            } catch (e) {
+                studyResults = {};
+            }
+        }
+
+        function saveStateToLocalStorage() {
+            try {
+                localStorage.setItem('uz_study_results_306', JSON.stringify(studyResults));
+                localStorage.setItem('bookmarked_uz_questions_306', JSON.stringify(bookmarkedQuestionIds));
+            } catch (e) {
+                // Ignore silently if storage is blocked
+            }
+        }
+
+        // Shuffle current set
+        function shuffleCurrentQuestions() {
+            shuffledQuestions = shuffleArray(shuffledQuestions);
+            shuffledQuestions.forEach(q => {
+                q.options = shuffleArray([...q.options]);
+            });
+            currentIndex = 0;
+            filterQuestions();
+        }
+
+        // Mode Switching
+        function changeQuizMode(mode) {
+            quizMode = mode;
+            const studyBtn = document.getElementById('modeStudyBtn');
+            const examBtn = document.getElementById('modeExamBtn');
+            const timerContainer = document.getElementById('examTimerContainer');
+            const examSubmitBtn = document.getElementById('examSubmitBtn');
+
+            if (mode === 'study') {
+                studyBtn.className = "flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]";
+                examBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400";
+                timerContainer.classList.add('hidden');
+                examSubmitBtn.classList.add('hidden');
+                clearInterval(examTimerInterval);
+            } else {
+                examBtn.className = "flex-1 py-2 text-xs font-black rounded-xl transition-all duration-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white shadow-[0_2px_8px_rgba(0,0,0,0.05)]";
+                studyBtn.className = "flex-1 py-2 text-xs font-bold rounded-xl transition-all duration-300 text-slate-500 dark:text-slate-400";
+                timerContainer.classList.remove('hidden');
+                examSubmitBtn.classList.remove('hidden');
+                startExamTimer();
+            }
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        function startExamTimer() {
+            clearInterval(examTimerInterval);
+            examSecondsLeft = 3600; // Reset
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                examSecondsLeft--;
+                updateTimerDisplay();
+                if (examSecondsLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    finishExam(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(examSecondsLeft / 60);
+            const seconds = examSecondsLeft % 60;
+            document.getElementById('examTimerText').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Search & Filtering
+        function filterQuestions() {
+            const filterVal = document.getElementById('categoryFilter').value;
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+            activeQuestions = shuffledQuestions.filter(q => {
+                const matchesSearch = q.q.toLowerCase().includes(searchVal) || q.answer.toLowerCase().includes(searchVal);
+                
+                if (filterVal === 'all') {
+                    return matchesSearch;
+                } else if (filterVal === 'bookmarked') {
+                    return bookmarkedQuestionIds.includes(q.id) && matchesSearch;
+                } else {
+                    return q.cat === filterVal && matchesSearch;
+                }
+            });
+
+            document.getElementById('filteredCountBadge').innerText = `${activeQuestions.length} / ${rawQuestionsData.length}`;
+            currentIndex = 0;
+            renderQuiz();
+            renderQuestionMap();
+            updateStats();
+        }
+
+        // Render Test Details
+        function renderQuiz() {
+            const container = document.getElementById('optionsListContainer');
+            const explanationCard = document.getElementById('explanationCard');
+            
+            if (activeQuestions.length === 0) {
+                document.getElementById('questionTextDisplay').innerText = "Belgilangan filtrlar bo'yicha savol topilmadi. Filtrlarni tozalab ko'ring.";
+                document.getElementById('questionIndexBadge').innerText = "SAVOL 0";
+                document.getElementById('questionSourceBadge').innerText = "";
+                container.innerHTML = `
+                    <div class="p-6 text-center text-slate-400 dark:text-slate-500 font-bold border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-white/10">
+                        Natija topilmadi.
+                    </div>`;
+                explanationCard.style.display = 'none';
+                return;
+            }
+
+            const current = activeQuestions[currentIndex];
+            
+            // Set Badge Texts
+            document.getElementById('questionIndexBadge').innerText = `SAVOL ${current.id} (${currentIndex + 1} / ${activeQuestions.length})`;
+            
+            let catName = "Phonetics & Phonology";
+            if (current.cat === 'consonants') catName = "Consonants & Vowels";
+            if (current.cat === 'theory') catName = "Speech Sounds Theory";
+            if (current.cat === 'reading_rules') catName = "Reading Rules";
+            if (current.cat === 'grammar') catName = "Theoretical Grammar";
+            document.getElementById('questionSourceBadge').innerText = catName;
+
+            document.getElementById('questionTextDisplay').innerText = current.q;
+
+            // Bookmark status
+            const bookmarkBtn = document.getElementById('bookmarkBtn');
+            if (bookmarkedQuestionIds.includes(current.id)) {
+                bookmarkBtn.className = "w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-amber-500 transition-all active:scale-90";
+            } else {
+                bookmarkBtn.className = "w-9 h-9 flex items-center justify-center rounded-xl hover:bg-white/50 dark:hover:bg-slate-800/40 text-slate-400 dark:text-slate-500 transition-all active:scale-90";
+            }
+
+            container.innerHTML = "";
+            explanationCard.style.display = 'none';
+
+            const studyAns = studyResults[current.id];
+            const examAns = examAnswers[current.id];
+
+            // Shuffled options renders
+            current.options.forEach((opt, idx) => {
+                let charLabel = 'A';
+                if (idx === 1) charLabel = 'B';
+                if (idx === 2) charLabel = 'C';
+                if (idx === 3) charLabel = 'D';
+                
+                const button = document.createElement('button');
+                button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] glass-card hover:border-slate-400 dark:hover:border-slate-600 text-slate-800 dark:text-slate-200";
+                
+                button.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-200/50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center font-extrabold shrink-0 shadow-sm text-xs border border-white/20">
+                            ${charLabel}
+                        </span>
+                        <span class="leading-snug font-semibold">${opt}</span>
+                    </div>
+                `;
+
+                if (quizMode === 'study') {
+                    if (studyAns) {
+                        button.disabled = true;
+                        if (opt === current.answer) {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-emerald-500 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
+                            button.innerHTML += `<span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-check"></i></span>`;
+                        } else if (opt === studyAns.selectedOption) {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-rose-500 bg-rose-500/10 text-rose-800 dark:text-rose-300";
+                            button.innerHTML += `<span class="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-xmark"></i></span>`;
+                        } else {
+                            button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-slate-200/20 dark:border-slate-800/20 opacity-50";
+                        }
+                    } else {
+                        button.onclick = () => selectStudyOption(current.id, opt);
+                    }
+                } else {
+                    // Exam view styles
+                    if (examAns === opt) {
+                        button.className = "w-full p-4 rounded-2xl text-left border text-xs sm:text-sm font-bold transition-all flex items-center justify-between gap-3 active:scale-[0.99] border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-300 shadow-sm";
+                        button.innerHTML += `<span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-check-double"></i></span>`;
+                    }
+                    button.onclick = () => selectExamOption(current.id, opt);
+                }
+
+                container.appendChild(button);
+            });
+
+            if (quizMode === 'study' && studyAns) {
+                explanationCard.style.display = 'flex';
+                document.getElementById('explanationTextDisplay').innerText = current.explain;
+                updateAITutorDialogue(studyAns.correct);
+            }
+        }
+
+        // Reactively update AI tutor companion dialogue to make it feel human
+        function updateAITutorDialogue(isCorrect) {
+            const dialogue = document.getElementById('aiTutorDialogue');
+            if (isCorrect) {
+                const correctMessages = [
+                    "Barakalla! To'g'ri javobni topdingiz. Bilimingiz haqiqatdan ham ajoyib!",
+                    "Ajoyib natija! Ushbu fonetik/grammatik qoidani juda yaxshi o'zlashtiribsiz.",
+                    "To'g'ri! Davom eting, sizning o'zlashtirish foizingiz jadallashmoqda."
+                ];
+                dialogue.innerText = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+                dialogue.className = "text-xs text-emerald-600 dark:text-emerald-400 mt-2 font-bold animate-pulse";
+            } else {
+                const wrongMessages = [
+                    "Afsuski xato qildingiz. Metodik tahlilni o'qib, qoidani takrorlab oling.",
+                    "Bu safar o'xshamadid. Lekin tushkunlikka tushmang, xatolarni o'rganish sizni kuchli qiladi!",
+                    "Xato javob belgilandi. Izohni o'qib, fonetik qoidani qaytadan ko'rib chiqing."
+                ];
+                dialogue.innerText = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+                dialogue.className = "text-xs text-rose-600 dark:text-rose-400 mt-2 font-bold animate-pulse";
+            }
+        }
+
+        // Render Map
+        function renderQuestionMap() {
+            const container = document.getElementById('questionsMapContainer');
+            container.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "h-9 rounded-xl font-black text-xs transition-all flex items-center justify-center active:scale-90 shadow-sm";
+                btn.innerText = q.id;
+
+                const isCurrent = idx === currentIndex;
+                const studyAns = studyResults[q.id];
+                const examAns = examAnswers[q.id];
+
+                if (isCurrent) {
+                    btn.classList.add('ring-2', 'ring-indigo-400', 'scale-105', 'z-10');
+                }
+
+                if (quizMode === 'study') {
+                    if (studyAns) {
+                        if (studyAns.correct) {
+                            btn.classList.add('bg-emerald-500', 'text-white', 'hover:bg-emerald-600');
+                        } else {
+                            btn.classList.add('bg-rose-500', 'text-white', 'hover:bg-rose-600');
+                        }
+                    } else {
+                        btn.classList.add('bg-white/45', 'dark:bg-slate-800/30', 'text-slate-700', 'dark:text-slate-300', 'hover:bg-white/70', 'dark:hover:bg-slate-700/60');
+                    }
+                } else {
+                    if (examAns) {
+                        btn.classList.add('bg-amber-500', 'text-white', 'hover:bg-amber-600');
+                    } else {
+                        btn.classList.add('bg-white/45', 'dark:bg-slate-800/30', 'text-slate-700', 'dark:text-slate-300', 'hover:bg-white/70', 'dark:hover:bg-slate-700/60');
+                    }
+                }
+
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuiz();
+                    renderQuestionMap();
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Selection Action Handler
+        function selectStudyOption(qId, selectedOpt) {
+            const q = rawQuestionsData.find(item => item.id === qId);
+            const isCorrect = q.answer === selectedOpt;
+            studyResults[qId] = {
+                correct: isCorrect,
+                selectedOption: selectedOpt
+            };
+
+            playQuizSound(isCorrect ? 'correct' : 'wrong');
+            saveStateToLocalStorage();
+            updateStats();
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Exam Mode Option Selector
+        function selectExamOption(qId, selectedOpt) {
+            examAnswers[qId] = selectedOpt;
+            updateStats();
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Metrics calculations
+        function updateStats() {
+            let correct = 0;
+            let wrong = 0;
+            let totalAnswered = 0;
+
+            if (quizMode === 'study') {
+                rawQuestionsData.forEach(q => {
+                    if (studyResults[q.id]) {
+                        totalAnswered++;
+                        if (studyResults[q.id].correct) correct++;
+                        else wrong++;
+                    }
+                });
+            } else {
+                rawQuestionsData.forEach(q => {
+                    if (examAnswers[q.id]) {
+                        totalAnswered++;
+                        if (examAnswers[q.id] === q.answer) correct++;
+                        else wrong++;
+                    }
+                });
+            }
+
+            document.getElementById('correctCountText').innerText = correct;
+            document.getElementById('wrongCountText').innerText = wrong;
+            document.getElementById('answeredRatioText').innerText = `Yechildi: ${totalAnswered} / ${rawQuestionsData.length}`;
+            
+            const percent = totalAnswered > 0 ? Math.round((totalAnswered / rawQuestionsData.length) * 100) : 0;
+            document.getElementById('progressBarPercentage').innerText = `${percent}%`;
+            document.getElementById('progressBarFill').style.width = `${percent}%`;
+
+            document.getElementById('bookmarkCountText').innerText = bookmarkedQuestionIds.length;
+        }
+
+        // Prev & Next navigation
+        function navigateToQuestion(direction) {
+            if (activeQuestions.length === 0) return;
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = activeQuestions.length - 1;
+            if (currentIndex >= activeQuestions.length) currentIndex = 0;
+            renderQuiz();
+            renderQuestionMap();
+        }
+
+        // Toggle bookmarks (Yulduzcha)
+        function toggleBookmarkActiveQuestion() {
+            if (activeQuestions.length === 0) return;
+            const current = activeQuestions[currentIndex];
+            const idxInBookmarks = bookmarkedQuestionIds.indexOf(current.id);
+
+            if (idxInBookmarks > -1) {
+                bookmarkedQuestionIds.splice(idxInBookmarks, 1);
+            } else {
+                bookmarkedQuestionIds.push(current.id);
+            }
+
+            saveStateToLocalStorage();
+            renderQuiz();
+            updateStats();
+        }
+
+        // Clears current state (Tozalash)
+        function resetQuizState() {
+            const confirmReset = confirm("Barcha belgilangan test natijalarini tozalab yuborishni xohlaysizmi?");
+            if (confirmReset) {
+                studyResults = {};
+                examAnswers = {};
+                try {
+                    localStorage.removeItem('uz_study_results_306');
+                } catch (e) {}
+                updateStats();
+                renderQuiz();
+                renderQuestionMap();
+            }
+        }
+
+        // Finish exam prompt inside modal dialog
+        function finishExamPrompt() {
+            const answeredCount = Object.keys(examAnswers).length;
+            const confirmed = confirm(`Jami 306 ta savoldan ${answeredCount} tasiga javob berdingiz. Imtihonni topshirishni tasdiqlaysizmi?`);
+            if (confirmed) {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(examTimerInterval);
+            
+            let correct = 0;
+            let wrong = 0;
+            rawQuestionsData.forEach(q => {
+                const ans = examAnswers[q.id];
+                if (ans) {
+                    if (ans === q.answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const total = rawQuestionsData.length;
+            const percent = Math.round((correct / total) * 100);
+
+            // Populate Modal values
+            document.getElementById('modalTotalAnswered').innerText = Object.keys(examAnswers).length;
+            document.getElementById('modalCorrect').innerText = correct;
+            document.getElementById('modalIncorrect').innerText = wrong;
+            document.getElementById('modalPercentText').innerText = `To'g'ri ko'rsatkich: ${percent}%`;
+            document.getElementById('modalPercentBar').style.width = `${percent}%`;
+
+            let gradingText = "";
+            if (percent >= 86) {
+                gradingText = "A'LO! Fonetika va amaliy grammatika fanidan testni juda yuqori natija bilan topshirdingiz. Tabriklaymiz!";
+            } else if (percent >= 71) {
+                gradingText = "YAXSHI. Savollarning katta qismiga mantiqiy va to'g'ri javob berdingiz. Fonetik va grammatik normalar bilan ishlash ko'nikmangiz yaxshi shakllangan.";
+            } else if (percent >= 55) {
+                gradingText = "QONIQLARLI. O'tish chegarasidan muvaffaqiyatli o'tdingiz. Lekin qoidalar ustida yana takrorlashingiz kerak.";
+            } else {
+                gradingText = "QONIQARSIZ. Afsuski, yetarli natija qayd etilmadi. O'rganish rejimiga qaytib, tushuntirish va darslik izohlari ustida mukammal qayta ishlang.";
+            }
+            document.getElementById('modalGradeText').innerText = gradingText;
+
+            // Show results modal
+            document.getElementById('examResultModal').classList.remove('hidden');
+        }
+
+        function reviewExamAnswers() {
+            rawQuestionsData.forEach(q => {
+                const ans = examAnswers[q.id];
+                if (ans) {
+                    studyResults[q.id] = {
+                        correct: ans === q.answer,
+                        selectedOption: ans
+                    };
+                }
+            });
+            saveStateToLocalStorage();
+            document.getElementById('examResultModal').classList.add('hidden');
+            changeQuizMode('study');
+        }
+
+        function closeModalAndReset() {
+            document.getElementById('examResultModal').classList.add('hidden');
+            studyResults = {};
+            examAnswers = {};
+            try {
+                localStorage.removeItem('uzb_study_results');
+            } catch (e) {}
+            changeQuizMode('study');
+        }
+
+        // Theme management - Default to light mode as requested
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                try {
+                    localStorage.setItem('theme', 'light');
+                } catch (e) {}
+            } else {
+                html.classList.add('dark');
+                try {
+                    localStorage.setItem('theme', 'dark');
+                } catch (e) {}
+            }
+            updateThemeToggleButton();
+        }
+
+        function updateThemeToggleButton() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                icon.className = "fa-solid fa-sun text-amber-400";
+            } else {
+                icon.className = "fa-solid fa-moon text-slate-700";
+            }
+        }
+
+        // Web Audio API Synthesizer (Tovush effektlari)
+        let audioCtx = null;
+        function playQuizSound(type) {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (!audioCtx) return;
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(196.00, audioCtx.currentTime); // G3
+                    osc.frequency.setValueAtTime(146.83, audioCtx.currentTime + 0.12); // D3
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.45);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                }
+            } catch (err) {
+                // Ignore silently
+            }
+        }
+
+        // Raqamli oq doska (Whiteboard) logic
+        let canvas = null;
+        let ctx = null;
+        let isDrawing = false;
+        let drawColor = '#6366f1';
+        let brushSize = 3;
+
+        function initScratchpad() {
+            canvas = document.getElementById('scratchpadCanvas');
+            ctx = canvas.getContext('2d');
+            
+            // Set scale size
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Desktop events
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // Mobile events
+            canvas.addEventListener('touchstart', startDrawingMobile, { passive: false });
+            canvas.addEventListener('touchmove', drawMobile, { passive: false });
+            canvas.addEventListener('touchend', stopDrawing);
+
+            document.getElementById('brushSizeSlider').addEventListener('input', function(e) {
+                brushSize = e.target.value;
+            });
+        }
+
+        function resizeCanvas() {
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            clearScratchpadSilently();
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            document.getElementById('scratchpadHint').classList.add('hidden');
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = drawColor;
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+        }
+
+        function startDrawingMobile(e) {
+            e.preventDefault();
+            isDrawing = true;
+            document.getElementById('scratchpadHint').classList.add('hidden');
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.beginPath();
+            ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+        }
+
+        function drawMobile(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            ctx.lineWidth = brushSize;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = drawColor;
+            ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.closePath();
+        }
+
+        function clearScratchpad() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('scratchpadHint').classList.remove('hidden');
+        }
+
+        function clearScratchpadSilently() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function setScratchpadColor(color) {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (color === 'eraser') {
+                drawColor = isDark ? '#090d16' : '#ffffff';
+                document.getElementById('eraseColorBtn').classList.add('bg-indigo-200');
+            } else {
+                drawColor = color;
+                document.getElementById('eraseColorBtn').classList.remove('bg-indigo-200');
+            }
+        }
+
+        // Initial Theme Configuration: Defaults always to Light mode
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        } catch (e) {
+            document.documentElement.classList.remove('dark');
+        }
+
+        window.onload = function() {
+            updateThemeToggleButton();
+            loadStateFromLocalStorage();
+            initializeQuestions();
+            filterQuestions(); 
+            initScratchpad();
+        }
+    </script>
+</body>
+</html>
